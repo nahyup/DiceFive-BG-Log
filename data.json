@@ -610,7 +610,7 @@
         "playTime": "30-45",
         "weight": 1.9,
         "imageUrl": "https://cf.geekdo-images.com/GifbnAmsA4lfEcDkeaC9VA__itemrep@2x/img/OJIP09uX080q21zF2Oz0ViZER64=/fit-in/492x600/filters:strip_icc()/pic4397932.png",
-        "totalPlays": 3,
+        "totalPlays": 4,
         "publishedYear": 2019,
         "subtitle": "지도 제작자들",
         "bggUrl": "https://boardgamegeek.com/boardgame/263918",
@@ -878,7 +878,7 @@
         "weight": 1.7,
         "imageUrl": "https://cf.geekdo-images.com/8SADtu_4zBH_UJrCo935Iw__itemrep@2x/img/xAF8FdMtv2Zz2kbhgKEWv-AxA6s=/fit-in/492x600/filters:strip_icc()/pic6348964.jpg",
         "id": "11",
-        "totalPlays": 0,
+        "totalPlays": 1,
         "publishedYear": 1997,
         "subtitle": "보난자",
         "bggUrl": "https://boardgamegeek.com/boardgame/11",
@@ -969,7 +969,7 @@
         "weight": 1.7,
         "imageUrl": "https://cf.geekdo-images.com/1qvA21HdRaPYwrn4tGDNaQ__itemrep@2x/img/u282aOGplMokEqS8ID7MuYwjnNs=/fit-in/492x600/filters:strip_icc()/pic8689185.jpg",
         "id": "150145",
-        "totalPlays": 0,
+        "totalPlays": 1,
         "publishedYear": 2013,
         "subtitle": "스컬킹",
         "bggUrl": "https://boardgamegeek.com/boardgame/150145",
@@ -1822,7 +1822,7 @@
         "weight": 2.8,
         "imageUrl": "https://cf.geekdo-images.com/fbFfXFaa1qHpf8gh1WUCCA__itemrep@2x/img/4L6zloetxW_QIMfM_vdCAPZQjoQ=/fit-in/492x600/filters:strip_icc()/pic7672998.jpg",
         "id": "172998",
-        "totalPlays": 1,
+        "totalPlays": 2,
         "publishedYear": 1975,
         "subtitle": "마이티",
         "bggUrl": "https://boardgamegeek.com/boardgame/172998",
@@ -1848,7 +1848,7 @@
         "weight": 1.4,
         "imageUrl": "https://cf.geekdo-images.com/m8UmH-2gCwiv3cI2jsxFyg__itemrep@2x/img/vPAWMiBu9s1bhwTOSYuHWALVSro=/fit-in/492x600/filters:strip_icc()/pic7976010.png",
         "id": "206",
-        "totalPlays": 0,
+        "totalPlays": 1,
         "publishedYear": 1998,
         "subtitle": "할라피-노!",
         "bggUrl": "https://boardgamegeek.com/boardgame/206",
@@ -2004,7 +2004,7 @@
         "weight": 1,
         "imageUrl": "https://cf.geekdo-images.com/YrQxEB9Ef0kQorRApzG5vQ__itemrep@2x/img/L_9BNzwp1B3BMbwbFhO5OGCAm5Y=/fit-in/492x600/filters:strip_icc()/pic8780246.jpg",
         "id": "420087",
-        "totalPlays": 1,
+        "totalPlays": 2,
         "publishedYear": 2024,
         "subtitle": "플립 7",
         "bggUrl": "https://boardgamegeek.com/boardgame/420087",
@@ -2324,7 +2324,7 @@
         "imageUrl": "/uploads/1782647095418-99654245585514969_1889782494.png",
         "status": "Owned",
         "id": "428029",
-        "totalPlays": 0,
+        "totalPlays": 1,
         "bggUrl": "https://boardgamegeek.com/boardgame/428029",
         "duration": "15"
       },
@@ -2494,7 +2494,7 @@
         "status": "None",
         "bggUrl": "https://boardgamegeek.com/boardgame/475499",
         "id": "id-1788668345550-i3lkxbq",
-        "totalPlays": 0
+        "totalPlays": 1
       },
       {
         "title": "Avalon: Big Box",
@@ -2508,7 +2508,7 @@
         "status": "Owned",
         "bggUrl": "https://boardgamegeek.com/boardgame/367396",
         "id": "8a1d754d-a672-46fb-a09f-7da2b3beb61c",
-        "totalPlays": 0
+        "totalPlays": 2
       },
       {
         "title": "Hadrian's Wall",
@@ -2553,6 +2553,20 @@
         "bggUrl": "https://boardgamegeek.com/boardgame/425549",
         "expansions": [],
         "id": "id-1795331545627-dnddoiw",
+        "totalPlays": 1
+      },
+      {
+        "id": "324856",
+        "title": "The Crew: Mission Deep Sea",
+        "subtitle": "더 크루: 심해 미션",
+        "publishedYear": 2021,
+        "players": "2-5",
+        "playTime": "20",
+        "duration": "20",
+        "weight": 2.04,
+        "imageUrl": "/uploads/1797610356916-crew_mission_deep_sea.png",
+        "bggUrl": "https://boardgamegeek.com/boardgame/324856",
+        "status": "None",
         "totalPlays": 1
       }
     ],
@@ -5658,6 +5672,429 @@
         ],
         "reviewMemo": "",
         "id": "id-1788186878597-fc9pxpw"
+      },
+      {
+        "gameId": "324856",
+        "date": "2026-09-05T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 0
+          },
+          {
+            "playerId": "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+            "score": 0
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 0
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 0
+          },
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 0
+          }
+        ],
+        "winnerIds": [
+          "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+          "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+          "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+          "2e967014-673f-4d51-93f2-74fadd6979cd",
+          "31cc758a-0d5a-4725-9482-c581f1074170"
+        ],
+        "reviewMemo": "3,6,9 미션까지 진행.",
+        "id": "id-1788675750001-sep5-crew"
+      },
+      {
+        "gameId": "172998",
+        "date": "2026-09-05T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 0
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 0
+          },
+          {
+            "playerId": "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+            "score": 0
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 0
+          },
+          {
+            "playerId": "8043ccf2-5c22-41d2-8e28-80285f75f8ba",
+            "score": 0
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 0
+          }
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
+        ],
+        "reviewMemo": "마이티는 늘 해도 늘 어렵당 ㅎㅎ.",
+        "id": "id-1788675750002-sep5-mighty"
+      },
+      {
+        "gameId": "428029",
+        "date": "2026-09-05T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 0
+          },
+          {
+            "playerId": "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+            "score": 0
+          },
+          {
+            "playerId": "8043ccf2-5c22-41d2-8e28-80285f75f8ba",
+            "score": 0
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 0
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 0
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 0
+          }
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
+        ],
+        "reviewMemo": "샌드위치는 의외로 그리려면 어렵다.",
+        "id": "id-1788675750003-sep5-doodle"
+      },
+      {
+        "gameId": "11",
+        "date": "2026-09-05T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 0
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 0
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 0
+          },
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 0
+          },
+          {
+            "playerId": "d8f90837-2493-415b-8c92-811dadd61b7e",
+            "score": 0
+          },
+          {
+            "playerId": "8043ccf2-5c22-41d2-8e28-80285f75f8ba",
+            "score": 0
+          },
+          {
+            "playerId": "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+            "score": 0
+          }
+        ],
+        "winnerIds": [
+          "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b"
+        ],
+        "reviewMemo": "7명 보난자. 자랄 콩이 없다.",
+        "id": "id-1788675750004-sep5-bohnanza"
+      },
+      {
+        "gameId": "150145",
+        "date": "2026-09-05T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 0
+          },
+          {
+            "playerId": "8043ccf2-5c22-41d2-8e28-80285f75f8ba",
+            "score": 0
+          },
+          {
+            "playerId": "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+            "score": 0
+          },
+          {
+            "playerId": "d8f90837-2493-415b-8c92-811dadd61b7e",
+            "score": 0
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 0
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 0
+          },
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 0
+          }
+        ],
+        "winnerIds": [
+          "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+          "8043ccf2-5c22-41d2-8e28-80285f75f8ba"
+        ],
+        "reviewMemo": "불러서 이기는 것보다 제로비딩이 낫다.",
+        "id": "id-1788675750005-sep5-skullking"
+      },
+      {
+        "gameId": "206",
+        "date": "2026-09-05T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 0
+          },
+          {
+            "playerId": "8043ccf2-5c22-41d2-8e28-80285f75f8ba",
+            "score": 0
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 0
+          },
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 0
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 0
+          },
+          {
+            "playerId": "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+            "score": 0
+          },
+          {
+            "playerId": "d8f90837-2493-415b-8c92-811dadd61b7e",
+            "score": 0
+          }
+        ],
+        "winnerIds": [
+          "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
+        ],
+        "reviewMemo": "어떻게해야 잘 하는지 모르겠는 할라피-노",
+        "id": "id-1788675750006-sep5-jalapeno"
+      },
+      {
+        "gameId": "420087",
+        "date": "2026-09-05T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "d8f90837-2493-415b-8c92-811dadd61b7e",
+            "score": 0
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 0
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 0
+          },
+          {
+            "playerId": "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+            "score": 0
+          },
+          {
+            "playerId": "8043ccf2-5c22-41d2-8e28-80285f75f8ba",
+            "score": 0
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 0
+          },
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 0
+          }
+        ],
+        "winnerIds": [
+          "d8f90837-2493-415b-8c92-811dadd61b7e"
+        ],
+        "reviewMemo": "플립세븐이 그냥 되는 지니!",
+        "id": "id-1788675750007-sep5-flip7"
+      },
+      {
+        "gameId": "263918",
+        "date": "2026-09-05T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 114
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 103
+          },
+          {
+            "playerId": "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+            "score": 99
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 98
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 96
+          },
+          {
+            "playerId": "d8f90837-2493-415b-8c92-811dadd61b7e",
+            "score": 79
+          },
+          {
+            "playerId": "8043ccf2-5c22-41d2-8e28-80285f75f8ba",
+            "score": 68
+          }
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
+        ],
+        "reviewMemo": "7명도 꿀잼 지도제작자들~!",
+        "imageUrls": [
+          "/uploads/1788675747628-kakaotalk_20260906_151846023_03.jpg",
+          "/uploads/1788675747827-kakaotalk_20260906_151846023_01.jpg",
+          "/uploads/1788675747729-kakaotalk_20260906_151846023_02.jpg",
+          "/uploads/1788675747301-kakaotalk_20260906_151846023_06.jpg",
+          "/uploads/1788675747523-kakaotalk_20260906_151846023_04.jpg",
+          "/uploads/1788675747412-kakaotalk_20260906_151846023_05.jpg",
+          "/uploads/1788675747925-kakaotalk_20260906_151846023.jpg"
+        ],
+        "id": "id-1788675750008-sep5-carto"
+      },
+      {
+        "gameId": "id-1788668345550-i3lkxbq",
+        "date": "2026-09-05T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 0
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 0
+          },
+          {
+            "playerId": "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+            "score": 0
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 0
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 0
+          }
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
+        ],
+        "reviewMemo": "만두게임즈신작! 라잇나우!",
+        "id": "id-1788675750009-sep5-rightnow"
+      },
+      {
+        "gameId": "8a1d754d-a672-46fb-a09f-7da2b3beb61c",
+        "date": "2026-09-05T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "d8f90837-2493-415b-8c92-811dadd61b7e",
+            "score": 0
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 0
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 0
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 0
+          },
+          {
+            "playerId": "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+            "score": 0
+          },
+          {
+            "playerId": "8043ccf2-5c22-41d2-8e28-80285f75f8ba",
+            "score": 0
+          },
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 0
+          }
+        ],
+        "winnerIds": [
+          "d8f90837-2493-415b-8c92-811dadd61b7e",
+          "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+          "2e967014-673f-4d51-93f2-74fadd6979cd"
+        ],
+        "reviewMemo": "악측 승리!",
+        "id": "id-1788675750010-sep5-avalon1"
+      },
+      {
+        "gameId": "8a1d754d-a672-46fb-a09f-7da2b3beb61c",
+        "date": "2026-09-05T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 0
+          },
+          {
+            "playerId": "d8f90837-2493-415b-8c92-811dadd61b7e",
+            "score": 0
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 0
+          },
+          {
+            "playerId": "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
+            "score": 0
+          },
+          {
+            "playerId": "8043ccf2-5c22-41d2-8e28-80285f75f8ba",
+            "score": 0
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 0
+          },
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 0
+          }
+        ],
+        "winnerIds": [
+          "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+          "d8f90837-2493-415b-8c92-811dadd61b7e",
+          "2e967014-673f-4d51-93f2-74fadd6979cd"
+        ],
+        "reviewMemo": "악측 승리!",
+        "id": "id-1788675750011-sep5-avalon2"
       },
       {
         "gameId": "342942",
