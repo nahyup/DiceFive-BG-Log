@@ -8,7 +8,7 @@
         "playTime": "90-150",
         "weight": 3.8,
         "imageUrl": "https://cdn.shoplightspeed.com/shops/636231/files/38772737/1652x1652x2/capstone-games-ark-nova.jpg",
-        "totalPlays": 37,
+        "totalPlays": 46,
         "publishedYear": 2021,
         "subtitle": "아크 노바",
         "bggUrl": "https://boardgamegeek.com/boardgame/342942",
@@ -68,7 +68,7 @@
         "playTime": "70-120",
         "weight": 2.9,
         "imageUrl": "https://media.printables.com/media/prints/941234/images/7195899_f7bb400f-4021-4776-a7e5-7a0b3b7a0919_c9c39d5e-ac34-44a4-ab88-05b12c59974d/thumbs/inside/1280x960/jpg/duchy_comparison.webp",
-        "totalPlays": 2,
+        "totalPlays": 3,
         "publishedYear": 2019,
         "subtitle": "버건디의 성",
         "bggUrl": "https://boardgamegeek.com/boardgame/271320",
@@ -351,7 +351,7 @@
         "playTime": "30-150",
         "weight": 3.6,
         "imageUrl": "https://cf.geekdo-images.com/3L6ZtOll9W5O6-3-EwSMyw__itemrep/img/8VVXhLllK6HGLr406rykMMFimUQ=/fit-in/246x300/filters:strip_icc()/pic1899157.jpg",
-        "totalPlays": 0,
+        "totalPlays": 1,
         "publishedYear": 2007,
         "subtitle": "아그리콜라",
         "bggUrl": "https://boardgamegeek.com/boardgame/31260",
@@ -445,7 +445,7 @@
         "playTime": "45-60",
         "weight": 2.3,
         "imageUrl": "https://cf.geekdo-images.com/k7lG683LBZdvFyS-FH-MpA__opengraph/img/UrxC7YZkJ2pyWgBfLIIGp8DWj-I=/0x49:1423x796/fit-in/1200x630/filters:strip_icc()/pic6746812.png",
-        "totalPlays": 0,
+        "totalPlays": 1,
         "publishedYear": 1999,
         "subtitle": "태양신 라",
         "status": "Preorder",
@@ -630,7 +630,7 @@
         "playTime": "60-75",
         "weight": 2.4,
         "imageUrl": "https://cf.geekdo-images.com/NItjtztEUAKOpaTWZddu9A__itemrep@2x/img/7oi5XRLpf7AMj8SgYuFmsgdBqoQ=/fit-in/492x600/filters:strip_icc()/pic5744928.jpg",
-        "totalPlays": 6,
+        "totalPlays": 7,
         "publishedYear": 2020,
         "subtitle": "행성 X를 찾아서",
         "bggUrl": "https://boardgamegeek.com/boardgame/279537",
@@ -1463,7 +1463,7 @@
         "weight": 3.3,
         "imageUrl": "https://cf.geekdo-images.com/nRp3AZhQD99Ajp5-96km-w__itemrep@2x/img/1Ma43mwSrW4e1KGWVSZWZyJglik=/fit-in/492x600/filters:strip_icc()/pic1205385.jpg",
         "id": "30380",
-        "totalPlays": 0,
+        "totalPlays": 1,
         "publishedYear": 2007,
         "subtitle": "쿠바",
         "bggUrl": "https://boardgamegeek.com/boardgame/30380",
@@ -1822,7 +1822,7 @@
         "weight": 2.8,
         "imageUrl": "https://cf.geekdo-images.com/fbFfXFaa1qHpf8gh1WUCCA__itemrep@2x/img/4L6zloetxW_QIMfM_vdCAPZQjoQ=/fit-in/492x600/filters:strip_icc()/pic7672998.jpg",
         "id": "172998",
-        "totalPlays": 0,
+        "totalPlays": 1,
         "publishedYear": 1975,
         "subtitle": "마이티",
         "bggUrl": "https://boardgamegeek.com/boardgame/172998",
@@ -1978,7 +1978,7 @@
         "weight": 3.8,
         "imageUrl": "https://cf.geekdo-images.com/_BUXOVRDU9g_eRwgpR5ZZw__itemrep@2x/img/Sw7_9vvOYAmzW82BfawVy3q2Xro=/fit-in/492x600/filters:strip_icc()/pic8160466.jpg",
         "id": "418059",
-        "totalPlays": 1,
+        "totalPlays": 3,
         "publishedYear": 2024,
         "subtitle": "세티: 외계의 지성체를 찾아서",
         "bggUrl": "https://boardgamegeek.com/boardgame/418059",
@@ -2184,7 +2184,7 @@
         "imageUrl": "https://cf.geekdo-images.com/bDUgQ1CfnrTniZytZ5UlQA__itemrep/img/r2kyVH5XVwCeWZr9n6rVMBPx75s=/fit-in/246x300/filters:strip_icc()/pic6618432.jpg",
         "status": "Owned",
         "id": "339958",
-        "totalPlays": 1,
+        "totalPlays": 2,
         "bggUrl": "https://boardgamegeek.com/boardgame/339958",
         "duration": "60-120"
       },
@@ -2478,7 +2478,7 @@
         "imageUrl": "https://cf.geekdo-images.com/6GqH14TJJhza86BX5HCLEQ__itemrep@2x/img/hX4PzEbU71mE4VPlo3l-mLFC2W0=/fit-in/492x600/filters:strip_icc()/pic5674958.jpg",
         "status": "Owned",
         "id": "312484",
-        "totalPlays": 0,
+        "totalPlays": 4,
         "bggUrl": "https://boardgamegeek.com/boardgame/312484",
         "duration": "30-120"
       },
@@ -2509,6 +2509,51 @@
         "bggUrl": "https://boardgamegeek.com/boardgame/367396",
         "id": "8a1d754d-a672-46fb-a09f-7da2b3beb61c",
         "totalPlays": 0
+      },
+      {
+        "title": "Hadrian's Wall",
+        "subtitle": "하드리아누스 방벽",
+        "publishedYear": 2021,
+        "players": "1-6",
+        "duration": 60,
+        "playTime": 60,
+        "weight": 3.09,
+        "imageUrl": "https://cf.geekdo-images.com/4XzRDw3VrgNpNfZlzZl66w__itemrep/img/V1Db0T3MlAicjsL1C_PrOLfm_xY=/fit-in/246x300/filters:strip_icc()/pic5608818.png",
+        "status": "Owned",
+        "bggUrl": "https://boardgamegeek.com/boardgame/304783",
+        "expansions": [],
+        "id": "id-1794647243575-xppwjhq",
+        "totalPlays": 2
+      },
+      {
+        "title": "Wingspan Pocket",
+        "subtitle": "윙스팬 포켓",
+        "publishedYear": 2026,
+        "players": "1-5",
+        "duration": 35,
+        "playTime": 35,
+        "weight": 1.9,
+        "imageUrl": "https://cf.geekdo-images.com/AfkejqlRG__xwd8qPDVh0A__itemrep/img/prLcTz7JOvW7Wr8x5oHWfte4huo=/fit-in/246x300/filters:strip_icc()/pic9667472.jpg",
+        "status": "Owned",
+        "bggUrl": "https://boardgamegeek.com/boardgame/473508",
+        "expansions": [],
+        "id": "id-1795269300179-hk8i7wp",
+        "totalPlays": 2
+      },
+      {
+        "title": "Moon Colony Bloodbath",
+        "subtitle": "문 콜로니 블러드배스",
+        "publishedYear": 2025,
+        "players": "1-5",
+        "duration": "45-90",
+        "playTime": "45-90",
+        "weight": 2.16,
+        "imageUrl": "https://cf.geekdo-images.com/KDrRxEKQMmHyM0QQ2ONX4Q__itemrep@2x/img/G9WjQKjOoiawudn74nbMZUuDAxM=/fit-in/492x600/filters:strip_icc()/pic8638247.jpg",
+        "status": "Owned",
+        "bggUrl": "https://boardgamegeek.com/boardgame/425549",
+        "expansions": [],
+        "id": "id-1795331545627-dnddoiw",
+        "totalPlays": 1
       }
     ],
     "players": [
@@ -5632,6 +5677,599 @@
         ],
         "reviewMemo": "",
         "id": "id-1788668125325-8fziqjd"
+      },
+      {
+        "gameId": "339958",
+        "date": "2026-10-09T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 106
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 98
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 94
+          },
+          {
+            "playerId": "8043ccf2-5c22-41d2-8e28-80285f75f8ba",
+            "score": 89
+          }
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
+        ],
+        "reviewMemo": "",
+        "id": "id-1791813270204-k3rz0cc"
+      },
+      {
+        "gameId": "279537",
+        "date": "2026-10-09T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 28
+          },
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 27
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 15
+          }
+        ],
+        "winnerIds": [
+          "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
+        ],
+        "reviewMemo": "",
+        "id": "id-1791813400277-yefrknv"
+      },
+      {
+        "gameId": "418059",
+        "date": "2026-10-09T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 191
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 177
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 146
+          }
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
+        ],
+        "reviewMemo": "",
+        "id": "id-1791813501197-txle4g1"
+      },
+      {
+        "gameId": "30380",
+        "date": "2026-10-09T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 83
+          },
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 82
+          },
+          {
+            "playerId": "d8f90837-2493-415b-8c92-811dadd61b7e",
+            "score": 76
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 73
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 70
+          }
+        ],
+        "winnerIds": [
+          "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
+        ],
+        "reviewMemo": "",
+        "id": "id-1791813737599-rwd3jze"
+      },
+      {
+        "gameId": "12",
+        "date": "2026-10-09T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "d8f90837-2493-415b-8c92-811dadd61b7e",
+            "score": 50
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 40
+          },
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 30
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 20
+          },
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 10
+          }
+        ],
+        "winnerIds": [
+          "d8f90837-2493-415b-8c92-811dadd61b7e"
+        ],
+        "reviewMemo": "",
+        "id": "id-1791813853363-xo3rbft"
+      },
+      {
+        "gameId": "172998",
+        "date": "2026-10-09T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "2e967014-673f-4d51-93f2-74fadd6979cd",
+            "score": 55
+          },
+          {
+            "playerId": "31cc758a-0d5a-4725-9482-c581f1074170",
+            "score": 48
+          },
+          {
+            "playerId": "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
+            "score": 35
+          },
+          {
+            "playerId": "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+            "score": 34
+          },
+          {
+            "playerId": "d8f90837-2493-415b-8c92-811dadd61b7e",
+            "score": 28
+          }
+        ],
+        "winnerIds": [
+          "2e967014-673f-4d51-93f2-74fadd6979cd"
+        ],
+        "reviewMemo": "",
+        "id": "id-1791813910689-wizbx60"
+      },
+      {
+        "gameId": "342942",
+        "date": "2026-10-14T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 133
+          },
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 121
+          }
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
+        ],
+        "reviewMemo": "",
+        "id": "id-1791987184843-unevhh2"
+      },
+      {
+        "gameId": "342942",
+        "date": "2026-10-17T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 147
+          },
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 112
+          }
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
+        ],
+        "reviewMemo": "",
+        "id": "id-1792214822170-5vv3cx8"
+      },
+      {
+        "gameId": "342942",
+        "date": "2026-10-17T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 138
+          },
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 124
+          }
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
+        ],
+        "reviewMemo": "",
+        "id": "id-1792225010775-5992hdi"
+      },
+      {
+        "gameId": "342942",
+        "date": "2026-10-29T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 133
+          },
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 118
+          }
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
+        ],
+        "reviewMemo": "",
+        "id": "id-1793253696028-0dehno0"
+      },
+      {
+        "gameId": "342942",
+        "date": "2026-10-29T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 120
+          },
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 98
+          }
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
+        ],
+        "reviewMemo": "",
+        "id": "id-1793256912815-4f65opm"
+      },
+      {
+        "gameId": "342942",
+        "date": "2026-10-29T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 123
+          },
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 120
+          }
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
+        ],
+        "reviewMemo": "",
+        "id": "id-1793274555834-vdcohts"
+      },
+      {
+        "gameId": "342942",
+        "date": "2026-10-29T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 141
+          },
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 123
+          }
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
+        ],
+        "reviewMemo": "",
+        "id": "id-1793277671128-48je7ag"
+      },
+      {
+        "gameId": "342942",
+        "date": "2026-10-31T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 127
+          },
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 119
+          }
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
+        ],
+        "reviewMemo": "",
+        "id": "id-1793441513404-r1zon34"
+      },
+      {
+        "gameId": "312484",
+        "date": "2026-11-01T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "a6ace485-ec6f-46ca-ba76-f832d18fa43b",
+            "score": 64
+          },
+          {
+            "playerId": "6436820c-af37-4b2d-89e0-1644503329d2",
+            "score": 60
+          },
+          {
+            "playerId": "08add8ea-3158-4a27-ac53-a17353dc20b0",
+            "score": 51
+          }
+        ],
+        "winnerIds": [
+          "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
+        ],
+        "reviewMemo": "엄청났다. (보석1개의 힘)",
+        "id": "id-1793534881594-jmrtff8"
+      },
+      {
+        "gameId": "312484",
+        "date": "2026-11-01T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 73
+          },
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 67
+          }
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
+        ],
+        "reviewMemo": "",
+        "id": "id-1793541214236-u3h7ubd"
+      },
+      {
+        "gameId": "31260",
+        "date": "2026-11-07T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 42
+          },
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 34
+          }
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
+        ],
+        "reviewMemo": "",
+        "id": "id-1794054142050-al4sdyg"
+      },
+      {
+        "gameId": "418059",
+        "date": "2026-11-07T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 200
+          },
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 150
+          }
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
+        ],
+        "reviewMemo": "",
+        "id": "id-1794054170434-n029shw"
+      },
+      {
+        "gameId": "312484",
+        "date": "2026-11-07T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "6436820c-af37-4b2d-89e0-1644503329d2",
+            "score": 88
+          },
+          {
+            "playerId": "08add8ea-3158-4a27-ac53-a17353dc20b0",
+            "score": 73
+          },
+          {
+            "playerId": "a6ace485-ec6f-46ca-ba76-f832d18fa43b",
+            "score": 61
+          }
+        ],
+        "winnerIds": [
+          "6436820c-af37-4b2d-89e0-1644503329d2"
+        ],
+        "reviewMemo": "",
+        "id": "id-1794054202803-h0fyt3l"
+      },
+      {
+        "gameId": "271320",
+        "date": "2026-11-14T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 183
+          },
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 182
+          }
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
+        ],
+        "reviewMemo": "동점, 빈칸 타이브레이크로 패배.",
+        "id": "id-1794647130119-2wez4ra"
+      },
+      {
+        "gameId": "id-1794647243575-xppwjhq",
+        "date": "2026-11-14T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 71
+          },
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 60
+          }
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
+        ],
+        "reviewMemo": "레티의 적성 게임 ㅎㅎ",
+        "id": "id-1794647276960-i1tqasq"
+      },
+      {
+        "gameId": "id-1794647243575-xppwjhq",
+        "date": "2026-11-14T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 73
+          },
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 69
+          }
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
+        ],
+        "reviewMemo": "",
+        "id": "id-1794659329592-n78d679"
+      },
+      {
+        "gameId": "id-1795269300179-hk8i7wp",
+        "date": "2026-11-21T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "a6ace485-ec6f-46ca-ba76-f832d18fa43b",
+            "score": 39
+          },
+          {
+            "playerId": "6436820c-af37-4b2d-89e0-1644503329d2",
+            "score": 30
+          },
+          {
+            "playerId": "08add8ea-3158-4a27-ac53-a17353dc20b0",
+            "score": 23
+          },
+          {
+            "playerId": "87253b71-031f-4e92-bed9-3de068e52d21",
+            "score": 21
+          }
+        ],
+        "winnerIds": [
+          "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
+        ],
+        "reviewMemo": "",
+        "id": "id-1795269342136-rx7lplf"
+      },
+      {
+        "gameId": "id-1795269300179-hk8i7wp",
+        "date": "2026-11-21T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "08add8ea-3158-4a27-ac53-a17353dc20b0",
+            "score": 52
+          },
+          {
+            "playerId": "6436820c-af37-4b2d-89e0-1644503329d2",
+            "score": 49
+          },
+          {
+            "playerId": "a6ace485-ec6f-46ca-ba76-f832d18fa43b",
+            "score": 36
+          }
+        ],
+        "winnerIds": [
+          "08add8ea-3158-4a27-ac53-a17353dc20b0"
+        ],
+        "reviewMemo": "",
+        "id": "id-1795269365752-g9jxnvt"
+      },
+      {
+        "gameId": "id-1795331545627-dnddoiw",
+        "date": "2026-11-22T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "6436820c-af37-4b2d-89e0-1644503329d2",
+            "score": 27
+          },
+          {
+            "playerId": "a6ace485-ec6f-46ca-ba76-f832d18fa43b",
+            "score": 19
+          },
+          {
+            "playerId": "08add8ea-3158-4a27-ac53-a17353dc20b0",
+            "score": 0
+          }
+        ],
+        "winnerIds": [
+          "6436820c-af37-4b2d-89e0-1644503329d2"
+        ],
+        "reviewMemo": "",
+        "id": "id-1795331583683-a58lth3"
+      },
+      {
+        "gameId": "312484",
+        "date": "2026-12-13T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "6436820c-af37-4b2d-89e0-1644503329d2",
+            "score": 68
+          },
+          {
+            "playerId": "a6ace485-ec6f-46ca-ba76-f832d18fa43b",
+            "score": 62
+          },
+          {
+            "playerId": "08add8ea-3158-4a27-ac53-a17353dc20b0",
+            "score": 57
+          }
+        ],
+        "winnerIds": [
+          "6436820c-af37-4b2d-89e0-1644503329d2"
+        ],
+        "reviewMemo": "",
+        "id": "id-1797159959342-z5o55k3"
+      },
+      {
+        "gameId": "342942",
+        "date": "2026-12-13T00:00:00.000Z",
+        "players": [
+          {
+            "playerId": "4e541792-81fe-4ade-89e1-0415bced06b1",
+            "score": 87
+          },
+          {
+            "playerId": "4e9e985e-6141-47b6-88ae-89afc5889baf",
+            "score": 127
+          }
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
+        ],
+        "reviewMemo": "",
+        "id": "id-1797167202354-y49f812"
       }
     ],
     "stories": [
