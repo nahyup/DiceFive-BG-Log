@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "revision": 6,
-  "updatedAt": "2026-12-19T05:06:52.219Z",
+  "revision": 13,
+  "updatedAt": "2026-12-19T05:20:39.222Z",
   "state": {
     "games": [
       {
@@ -38,25 +38,37 @@
         "id": "169786",
         "title": "Scythe",
         "subtitle": "사이드",
-        "players": "1-5",
+        "players": "1-7",
         "duration": "90-115",
         "weight": 3.5,
         "imageUrl": "https://cf.geekdo-images.com/7k_nOxpO9OGIjhLq2BUZdA__previewthumb/img/a0RCn6d_nc-KNPcAdutO_PFq5xE=/fit-in/300x320/filters:strip_icc()/pic3163924.jpg",
         "publishedYear": 2016,
         "status": "Owned",
-        "bggUrl": "https://boardgamegeek.com/boardgame/169786"
+        "bggUrl": "https://boardgamegeek.com/boardgame/169786",
+        "expansions": [
+          {
+            "bggId": "199727",
+            "title": "Scythe: Invaders from Afar"
+          }
+        ]
       },
       {
         "id": "295947",
         "title": "Cascadia",
         "subtitle": "캐스캐디아",
-        "players": "1-4",
+        "players": "1-6",
         "duration": "30-45",
         "weight": 1.8,
         "imageUrl": "https://cf.geekdo-images.com/MjeJZfulbsM1DSV3DrGJYA__previewthumb/img/z9ZxaoEx4iVzO2nhExNSdvmmoy4=/fit-in/300x320/filters:strip_icc()/pic5100691.jpg",
         "publishedYear": 2021,
         "status": "Owned",
-        "bggUrl": "https://boardgamegeek.com/boardgame/295947"
+        "bggUrl": "https://boardgamegeek.com/boardgame/295947",
+        "expansions": [
+          {
+            "bggId": "385318",
+            "title": "Cascadia: Landmarks"
+          }
+        ]
       },
       {
         "id": "271320",
@@ -110,14 +122,19 @@
         "id": "237182",
         "title": "Root",
         "subtitle": "루트",
-        "players": "2-4",
+        "players": "1-6",
         "duration": "60-90",
         "weight": 3.8,
         "imageUrl": "https://cf.geekdo-images.com/JUAUWaVUzeBgzirhZNmHHw__previewthumb/img/I5RKaHR2dTF0AYXonk-0mSTRi6E=/fit-in/300x320/filters:strip_icc()/pic4254509.jpg",
         "publishedYear": 2018,
         "status": "Owned",
         "bggUrl": "https://boardgamegeek.com/boardgame/237182",
-        "expansions": []
+        "expansions": [
+          {
+            "bggId": "241386",
+            "title": "Root: The Riverfolk Expansion"
+          }
+        ]
       },
       {
         "id": "193738",
@@ -190,7 +207,16 @@
         "publishedYear": 2019,
         "status": "Owned",
         "bggUrl": "https://boardgamegeek.com/boardgame/266507",
-        "expansions": []
+        "expansions": [
+          {
+            "bggId": "289559",
+            "title": "Clank! Legacy: Acquisitions Incorporated – The \"C\" Team Pack"
+          },
+          {
+            "bggId": "275532",
+            "title": "Clank! Legacy: Acquisitions Incorporated – Upper Management Pack"
+          }
+        ]
       },
       {
         "id": "230802",
@@ -214,7 +240,13 @@
         "imageUrl": "https://cf.geekdo-images.com/l_PRU2lVlX9seScRFcvFlA__previewthumb/img/1jcaVUL2jwAjvqfI-AugfZ5oM3Y=/fit-in/300x320/filters:strip_icc()/pic6500949.jpg",
         "publishedYear": 2015,
         "status": "Owned",
-        "bggUrl": "https://boardgamegeek.com/boardgame/183394"
+        "bggUrl": "https://boardgamegeek.com/boardgame/183394",
+        "expansions": [
+          {
+            "bggId": "248929",
+            "title": "Viticulture: Visit from the Rhine Valley"
+          }
+        ]
       },
       {
         "id": "244521",
@@ -521,13 +553,19 @@
         "id": "262712",
         "title": "Res Arcana",
         "subtitle": "레즈 아르카나",
-        "players": "2-4",
+        "players": "2-5",
         "duration": "30-60",
         "weight": 2.7,
         "imageUrl": "https://cf.geekdo-images.com/gcALy45JfcjyKUn6T3mBIQ__previewthumb/img/kqfoSzv70bQxEz-keo6rrrk4onA=/fit-in/300x320/filters:strip_icc()/pic4422847.jpg",
         "publishedYear": 2019,
         "status": "Owned",
-        "bggUrl": "https://boardgamegeek.com/boardgame/262712"
+        "bggUrl": "https://boardgamegeek.com/boardgame/262712",
+        "expansions": [
+          {
+            "bggId": "340375",
+            "title": "Res Arcana: Perlae Imperii"
+          }
+        ]
       },
       {
         "id": "271324",
@@ -599,7 +637,13 @@
         "imageUrl": "https://cf.geekdo-images.com/EAqbd46lFxo-7GumlO8U4w__itemrep@2x/img/UgRRkcfmBNo-Qjctpp7HVegtNUc=/fit-in/492x600/filters:strip_icc()/pic5598833.jpg",
         "publishedYear": 2013,
         "status": "Owned",
-        "bggUrl": "https://boardgamegeek.com/boardgame/102794"
+        "bggUrl": "https://boardgamegeek.com/boardgame/102794",
+        "expansions": [
+          {
+            "bggId": "245932",
+            "title": "Caverna: The Forgotten Folk"
+          }
+        ]
       },
       {
         "id": "171",
