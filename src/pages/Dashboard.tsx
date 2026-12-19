@@ -1,7 +1,7 @@
-import { useBoardGameStore, type Game } from '../store/useBoardGameStore';
+import { useBoardGameStore, getGamePlayCounts, type Game } from '../store/useBoardGameStore';
 import { Gamepad2, Trophy, Users, Clock, RefreshCw, Star } from 'lucide-react';
 import { format } from 'date-fns';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 
 export default function Dashboard() {
   const { games, players, logs } = useBoardGameStore();
@@ -43,6 +43,7 @@ export default function Dashboard() {
   }, [pickRandomGames]);
 
   const totalPlays = logs.length;
+  const playCounts = useMemo(() => getGamePlayCounts(logs), [logs]);
   
   // Calculate top player
   const playerWins = logs.reduce((acc, log) => {
@@ -97,7 +98,7 @@ export default function Dashboard() {
                 </div>
                 <div className="min-w-0">
                   <h4 className="font-bold text-sm text-surface-900 dark:text-white truncate">{game.title}</h4>
-                  <p className="text-[10px] text-surface-500 font-medium uppercase tracking-wider">{game.players} • {game.duration ?? game.playTime}m</p>
+                  <p className="text-[10px] text-surface-500 font-medium uppercase tracking-wider">{game.players} • {game.duration}m</p>
                   <div className="mt-1 flex items-center gap-1">
                     <span className="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-tighter">Weight {game.weight}</span>
                   </div>
@@ -216,7 +217,7 @@ export default function Dashboard() {
           </div>
           <div className="p-0 overflow-hidden flex-1">
             <ul className="divide-y divide-surface-200 dark:divide-surface-700">
-              {[...games].sort((a, b) => b.totalPlays - a.totalPlays).slice(0, 5).map((game, index) => (
+              {[...games].sort((a, b) => (playCounts[b.id] || 0) - (playCounts[a.id] || 0)).slice(0, 5).map((game, index) => (
                 <li key={game.id} className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="w-6 h-6 rounded-full bg-surface-200 dark:bg-surface-700 flex items-center justify-center text-xs font-bold text-surface-600 dark:text-surface-400">
@@ -224,12 +225,12 @@ export default function Dashboard() {
                     </div>
                     <div>
                       <p className="font-medium text-surface-900 dark:text-surface-50">{game.title}</p>
-                      <p className="text-xs text-surface-500">{game.players} • {game.duration ?? game.playTime}m • Weight {game.weight}</p>
+                      <p className="text-xs text-surface-500">{game.players} • {game.duration}m • Weight {game.weight}</p>
                     </div>
                   </div>
                   <div className="text-right">
                     <span className="inline-flex items-center justify-center bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-300 rounded-lg px-3 py-1 text-sm font-semibold">
-                      {game.totalPlays} plays
+                      {playCounts[game.id] || 0} plays
                     </span>
                   </div>
                 </li>

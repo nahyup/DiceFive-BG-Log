@@ -13,7 +13,7 @@ Dice Five is a comprehensive, local-first web application designed for board gam
   - Automatically calculates player win rates, total plays, and high scores.
   - Highlights the **Top Player** (most wins) for each of your "Most Played" games.
   - Generates comprehensive overall collection analytics.
-- **Data Persistence**: Uses a custom Vite plugin proxy to persist your collection, players, and logs directly to a `data.json` file in your local environment, completely circumventing typical browser `localStorage` limits.
+- **Data Persistence**: Persists your collection, players, play logs, and stories in `data/db.json` via a unified Express backend (`server.js`), with atomic writes, optimistic concurrency checks (`revision`), and automatic rolling backups in `data/backups/`.
 
 ## 🛠️ Technology Stack
 
@@ -61,15 +61,16 @@ The easiest way to run the application in a production-like environment with per
 2. Access the application at `http://localhost:3000`.
 
 3. **Data Persistence**:
-   - Your `data.json` file is mounted to the container, so all logs and sessions are saved locally on your host.
-   - Images uploaded through the app are stored in the `public/uploads` directory on your host.
+   - The `./data` directory is mounted to `/app/data` in the container, storing `db.json`, `uploads/`, and rolling `backups/`.
 
 ---
 
 ## 💾 How Data is Saved
-This application uses a unique local persistence layer. When actions are taken in the app (like adding a game), Zustand triggers an asynchronous request to `/api/data`, which is intercepted by a custom Vite plugin (`vite.config.ts`). 
+All reads, writes, image uploads, and BGG lookups are handled by `server.js` (proxied automatically by Vite in development via `npm run dev`).
 
-This plugin writes your state directly to `data.json` at the root of the project. This means your data is perfectly safe even if you clear your browser history or switch browsers, as long as you restart the dev server in the same directory!
+- **Atomic writes & backups**: Every save writes to a temporary file before atomically renaming to `data/db.json`, while retaining the last 30 snapshots in `data/backups/`.
+- **Conflict protection**: Each save carries an expected `revision`. If another tab/device modified the file in the meantime, the server responds with `409 Conflict` and the UI lets you reload or force-save instead of silently overwriting newer data.
+- **Orphan upload cleanup**: Run `npm run cleanup-uploads` to inspect unreferenced files in `data/uploads/`, or `npm run cleanup-uploads -- --delete` to remove them.
 
 ## 🤝 Contributing
 Feel free to open issues or submit pull requests. If you're adding new features that modify the global state, ensure you update the interfaces within `src/store/useBoardGameStore.ts`.

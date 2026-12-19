@@ -4,7 +4,11 @@ import { fileURLToPath } from 'url';
 import { gunzipSync } from 'zlib';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dataFilePath = path.resolve(__dirname, 'data.json');
+const dataDir = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.resolve(__dirname, 'data');
+const dataFilePath = path.join(dataDir, 'db.json');
+const legacyDataFilePath = path.resolve(__dirname, 'data.json');
 const extraInfoFilePath = path.resolve(__dirname, 'bggExtraInfo.json');
 
 const WIKIDATA_SPARQL_URL = 'https://query.wikidata.org/sparql';
@@ -12,6 +16,12 @@ const WIKIDATA_SPARQL_URL = 'https://query.wikidata.org/sparql';
 const BGG_PAGE_CACHE = new Map();
 const BGG_PAGE_CACHE_TTL_MS = 30 * 60 * 1000;
 const BGG_PAGE_CACHE_NULL_TTL_MS = 60 * 1000;
+
+function resolveDataFilePath() {
+  if (fs.existsSync(dataFilePath)) return dataFilePath;
+  if (fs.existsSync(legacyDataFilePath)) return legacyDataFilePath;
+  return null;
+}
 
 async function fetchWithTimeout(url, timeoutMs = 6000, headers = {}) {
   const controller = new AbortController();
@@ -59,13 +69,15 @@ function mapBggPreloadToInfo(item) {
     (item.alternatenames || []).find((n) => /[\uAC00-\uD7A3]/.test(n?.name || ''))?.name || undefined;
 
   const maxPlayTime = Number(item.maxplaytime);
+  const duration = Number.isFinite(maxPlayTime) ? maxPlayTime : undefined;
   const avgWeight = Number(item.stats?.avgweight);
   return {
     title: item.name || undefined,
     subtitle,
     publishedYear: item.yearpublished ? Number(item.yearpublished) : undefined,
     players,
-    playTime: Number.isFinite(maxPlayTime) ? maxPlayTime : undefined,
+    duration,
+    playTime: duration,
     weight: Number.isFinite(avgWeight) && avgWeight > 0 ? avgWeight : undefined,
     imageUrl: item.imageurl || undefined,
     bggUrl: item.canonical_link || `https://boardgamegeek.com/boardgame/${item.objectid}`
@@ -139,28 +151,31 @@ async function fetchBggPageData(bggId) {
 
 export function findGameInDataFile(bggId) {
   if (!bggId || !/^\d+$/.test(bggId)) return null;
-  if (!fs.existsSync(dataFilePath)) return null;
+  const targetPath = resolveDataFilePath();
+  if (!targetPath) return null;
 
   try {
-    const parsed = JSON.parse(fs.readFileSync(dataFilePath, 'utf-8'));
+    const parsed = JSON.parse(fs.readFileSync(targetPath, 'utf-8'));
     const games = parsed?.state?.games || [];
     const match = games.find(
-      (g) => g.bggUrl && (g.bggUrl.includes(`/boardgame/${bggId}`) || g.bggUrl.endsWith(`/${bggId}`))
+      (g) => g.id === bggId || (g.bggUrl && (g.bggUrl.includes(`/boardgame/${bggId}`) || g.bggUrl.endsWith(`/${bggId}`)))
     );
     if (!match) return null;
 
+    const duration = match.duration ?? match.playTime;
     return {
       title: match.title,
       subtitle: match.subtitle || '',
       publishedYear: match.publishedYear,
       players: match.players,
-      playTime: match.playTime,
+      duration,
+      playTime: duration,
       weight: match.weight,
       imageUrl: match.imageUrl,
       bggUrl: match.bggUrl
     };
   } catch (error) {
-    console.error('[bgg-info] Error reading data.json:', error);
+    console.error('[bgg-info] Error reading db file:', error);
     return null;
   }
 }
@@ -174,12 +189,14 @@ export function findGameInExtraInfo(bggId) {
     const game = entries[bggId];
     if (!game) return null;
 
+    const duration = game.duration ?? game.playTime ?? '';
     return {
       title: game.title || '',
       subtitle: game.subtitle || '',
       publishedYear: game.publishedYear,
       players: game.players || '',
-      playTime: game.playTime ?? game.duration ?? '',
+      duration,
+      playTime: duration,
       weight: game.weight,
       imageUrl: game.imageUrl || '',
       bggUrl: game.bggUrl || `https://boardgamegeek.com/boardgame/${bggId}`

@@ -26,9 +26,10 @@ COPY --from=build /app/dist ./dist
 COPY --from=build /app/server.js ./server.js
 COPY --from=build /app/bggInfoServer.mjs ./bggInfoServer.mjs
 COPY --from=build /app/bggExtraInfo.json ./bggExtraInfo.json
-# Note: data.json and public/uploads will be mounted via volumes
+# Note: /app/data (db.json, uploads/, backups/) is mounted via volume
 
 ENV PORT=3000
+ENV DATA_DIR=/app/data
 EXPOSE 3000
 
 CMD ["node", "server.js"]

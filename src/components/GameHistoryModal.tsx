@@ -61,7 +61,7 @@ export default function GameHistoryModal({ gameId, onClose }: GameHistoryModalPr
             </div>
             <div className="p-2.5 rounded-2xl bg-surface-50 dark:bg-surface-800/40 border border-surface-100 dark:border-surface-700/50 flex flex-col items-center justify-center">
               <Clock size={16} className="text-surface-400 mb-1" />
-              <span className="text-xs font-semibold text-surface-900 dark:text-white">{game.duration ?? game.playTime}m</span>
+              <span className="text-xs font-semibold text-surface-900 dark:text-white">{game.duration}m</span>
               <span className="text-[10px] text-surface-400">Duration</span>
             </div>
             <div className="p-2.5 rounded-2xl bg-surface-50 dark:bg-surface-800/40 border border-surface-100 dark:border-surface-700/50 flex flex-col items-center justify-center">
@@ -71,7 +71,7 @@ export default function GameHistoryModal({ gameId, onClose }: GameHistoryModalPr
             </div>
             <div className="p-2.5 rounded-2xl bg-surface-50 dark:bg-surface-800/40 border border-surface-100 dark:border-surface-700/50 flex flex-col items-center justify-center">
               <Gamepad2 size={16} className="text-surface-400 mb-1" />
-              <span className="text-xs font-semibold text-surface-900 dark:text-white">{game.totalPlays}</span>
+              <span className="text-xs font-semibold text-surface-900 dark:text-white">{gameLogs.length}</span>
               <span className="text-[10px] text-surface-400">Plays</span>
             </div>
           </div>

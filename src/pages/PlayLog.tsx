@@ -589,10 +589,10 @@ export default function PlayLog() {
                             )}
                             
                             <div className="flex flex-wrap gap-1.5 mt-2">
-                              {(game?.duration ?? game?.playTime) && (
+                              {game?.duration && (
                                 <span className="inline-flex items-center gap-1 bg-surface-50 dark:bg-surface-800 text-surface-600 dark:text-surface-400 text-[10px] font-semibold px-2 py-0.5 rounded-md border border-surface-200/50 dark:border-surface-700/50">
                                   <Clock size={10} />
-                                  {game.duration ?? game.playTime}m
+                                  {game.duration}m
                                 </span>
                               )}
                               {game?.weight && (
@@ -614,7 +614,7 @@ export default function PlayLog() {
                               <span className="text-xs font-semibold uppercase tracking-wider">Players & Scores</span>
                             </div>
                             <div className="flex flex-wrap gap-2.5">
-                              {log.players.sort((a,b) => b.score - a.score).map((ps) => {
+                              {[...log.players].sort((a, b) => b.score - a.score).map((ps) => {
                                 const p = players.find(p => p.id === ps.playerId);
                                 const isWinner = log.winnerIds.includes(ps.playerId);
                                 return (

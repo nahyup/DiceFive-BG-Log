@@ -227,11 +227,12 @@ export default function PlayerManagement() {
                     </label>
                     <select
                       value={group}
-                      onChange={(e) => setGroup(e.target.value as 'Family' | 'Friend' | 'User')}
+                      onChange={(e) => setGroup(e.target.value as 'Family' | 'Friend' | 'Couple' | 'User')}
                       className="w-full px-4 py-2.5 bg-white dark:bg-surface-900 border border-surface-300 dark:border-surface-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all dark:text-white"
                     >
                       <option value="Friend">Friend</option>
                       <option value="Family">Family</option>
+                      <option value="Couple">Couple</option>
                     </select>
                   </div>
 
@@ -307,38 +308,54 @@ export default function PlayerManagement() {
       )}
 
       {/* Delete Confirmation Modal */}
-      {playerToDelete && (
+      {playerToDelete && (() => {
+        const linkedLogCount = store.logs.filter(
+          (l) => l.players.some((ps) => ps.playerId === playerToDelete) || l.winnerIds.includes(playerToDelete)
+        ).length;
+        return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-900/50 backdrop-blur-sm">
           <div className="bg-white dark:bg-surface-800 rounded-3xl shadow-xl w-full max-w-sm overflow-hidden animate-in fade-in zoom-in-95 duration-200">
              <div className="px-6 py-6 text-center">
                 <Trash2 size={48} className="mx-auto text-red-500 mb-4" />
                 <h2 className="text-xl font-bold text-surface-900 dark:text-white mb-2">Delete Player</h2>
-                <p className="text-surface-500 dark:text-surface-400 text-sm">
-                  Are you sure you want to delete this player? This action cannot be undone.
-                </p>
+                {linkedLogCount > 0 ? (
+                  <p className="text-amber-600 dark:text-amber-400 text-sm bg-amber-50 dark:bg-amber-900/20 p-3 rounded-xl border border-amber-200 dark:border-amber-800">
+                    이 플레이어가 참여한 플레이 기록이 <strong>{linkedLogCount}건</strong> 있어 삭제할 수 없습니다. 기록 정합성을 유지하려면 먼저 해당 로그를 수정하거나 삭제하세요.
+                  </p>
+                ) : (
+                  <p className="text-surface-500 dark:text-surface-400 text-sm">
+                    Are you sure you want to delete this player? This action cannot be undone.
+                  </p>
+                )}
                 <div className="mt-8 flex gap-3">
                   <button
                     type="button"
                     onClick={() => setPlayerToDelete(null)}
                     className="flex-1 px-5 py-2.5 text-sm font-medium text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700 rounded-xl transition-colors"
                   >
-                    Cancel
+                    {linkedLogCount > 0 ? 'Close' : 'Cancel'}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      store.deletePlayer(playerToDelete);
-                      setPlayerToDelete(null);
-                    }}
-                    className="flex-1 px-5 py-2.5 text-sm font-medium bg-red-600 hover:bg-red-700 text-white rounded-xl transition-colors shadow-sm"
-                  >
-                    Delete
-                  </button>
+                  {linkedLogCount === 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const result = store.deletePlayer(playerToDelete);
+                        if (!result.ok && result.reason) {
+                          alert(result.reason);
+                        }
+                        setPlayerToDelete(null);
+                      }}
+                      className="flex-1 px-5 py-2.5 text-sm font-medium bg-red-600 hover:bg-red-700 text-white rounded-xl transition-colors shadow-sm"
+                    >
+                      Delete
+                    </button>
+                  )}
                 </div>
              </div>
           </div>
         </div>
-      )}
+        );
+      })()}
       {/* Player Details Modal */}
       {selectedPlayerId && (
         <PlayerDetailsModal 

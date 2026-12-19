@@ -39,7 +39,6 @@ export default function GameModal({ isOpen, onClose, gameToEdit }: GameModalProp
     publishedYear: number;
     players: string;
     duration: number | string;
-    playTime: number | string;
     weight: number;
     imageUrl: string;
     status: GameStatus;
@@ -51,7 +50,6 @@ export default function GameModal({ isOpen, onClose, gameToEdit }: GameModalProp
     publishedYear: new Date().getFullYear(),
     players: '',
     duration: 60,
-    playTime: 60,
     weight: 2.5,
     imageUrl: '',
     status: 'Owned',
@@ -67,14 +65,12 @@ export default function GameModal({ isOpen, onClose, gameToEdit }: GameModalProp
     setExpStatusMsg(null);
     setIsLookingUpExp(false);
     if (gameToEdit) {
-      const dur = gameToEdit.duration ?? gameToEdit.playTime ?? 60;
       setFormData({
         title: gameToEdit.title,
         subtitle: gameToEdit.subtitle || '',
         publishedYear: gameToEdit.publishedYear || new Date().getFullYear(),
         players: gameToEdit.players,
-        duration: dur,
-        playTime: dur,
+        duration: gameToEdit.duration ?? 60,
         weight: gameToEdit.weight,
         imageUrl: gameToEdit.imageUrl,
         status: gameToEdit.status || 'Owned',
@@ -88,7 +84,6 @@ export default function GameModal({ isOpen, onClose, gameToEdit }: GameModalProp
         publishedYear: new Date().getFullYear(),
         players: '',
         duration: 60,
-        playTime: 60,
         weight: 2.5,
         imageUrl: '',
         status: 'Owned',
@@ -108,23 +103,19 @@ export default function GameModal({ isOpen, onClose, gameToEdit }: GameModalProp
     try {
       const info = await lookupBggInfo(formData.bggUrl, games);
       if (info) {
-        setFormData(prev => {
-          const dur = info.duration || info.playTime || prev.duration;
-          return {
-            ...prev,
-            title: info.title || prev.title,
-            subtitle: info.subtitle !== undefined && info.subtitle !== '' ? info.subtitle : prev.subtitle,
-            publishedYear: info.publishedYear || prev.publishedYear,
-            players: info.players || prev.players,
-            duration: dur,
-            playTime: dur,
-            weight: info.weight || prev.weight,
-            imageUrl: info.imageUrl || prev.imageUrl,
-            bggUrl: info.bggUrl || formatBggUrl(prev.bggUrl) || prev.bggUrl
-          };
-        });
+        setFormData(prev => ({
+          ...prev,
+          title: info.title || prev.title,
+          subtitle: info.subtitle !== undefined && info.subtitle !== '' ? info.subtitle : prev.subtitle,
+          publishedYear: info.publishedYear || prev.publishedYear,
+          players: info.players || prev.players,
+          duration: info.duration || prev.duration,
+          weight: info.weight || prev.weight,
+          imageUrl: info.imageUrl || prev.imageUrl,
+          bggUrl: info.bggUrl || formatBggUrl(prev.bggUrl) || prev.bggUrl
+        }));
 
-        if (info.title || info.players || info.duration || info.playTime) {
+        if (info.title || info.players || info.duration) {
           setBggStatusMsg({ text: '✨ BGG 정보(제목, 인원, 시간, 난이도 등)를 성공적으로 불러왔습니다!', isError: false });
         } else {
           setBggStatusMsg({ text: '✅ BGG 링크를 인식했습니다. 상세 정보를 찾지 못해 아래 필드를 직접 입력해 주세요.', isError: false });
@@ -142,23 +133,31 @@ export default function GameModal({ isOpen, onClose, gameToEdit }: GameModalProp
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Check for duplicates
+    // Check for duplicates (title or BGG ID)
     const normalizedTitle = formData.title.trim().toLowerCase();
-    const isDuplicate = games.some(g => 
+    const isDuplicateTitle = games.some(g =>
       g.title.toLowerCase() === normalizedTitle && g.id !== gameToEdit?.id
     );
 
-    if (isDuplicate) {
+    if (isDuplicateTitle) {
       setError('A game with this title is already registered.');
       return;
     }
 
     const formattedBgg = formatBggUrl(formData.bggUrl) || formData.bggUrl.trim();
-    const dur = formData.duration;
+    const inputBggId = extractBggId(formattedBgg);
+    if (inputBggId) {
+      const isDuplicateBgg = games.some(
+        g => (g.id === inputBggId || extractBggId(g.bggUrl) === inputBggId) && g.id !== gameToEdit?.id
+      );
+      if (isDuplicateBgg) {
+        setError(`A game with BGG ID ${inputBggId} is already registered.`);
+        return;
+      }
+    }
+
     const payload = {
       ...formData,
-      duration: dur,
-      playTime: dur,
       bggUrl: formattedBgg
     };
 
@@ -354,7 +353,7 @@ export default function GameModal({ isOpen, onClose, gameToEdit }: GameModalProp
                   const val = e.target.value;
                   const num = Number(val);
                   const parsed = !isNaN(num) && val.trim() !== '' ? num : val;
-                  setFormData({...formData, duration: parsed, playTime: parsed});
+                  setFormData({...formData, duration: parsed});
                 }}
                 placeholder="e.g. 60 or 45-60"
               />

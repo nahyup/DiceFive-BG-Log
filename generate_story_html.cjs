@@ -1,10 +1,12 @@
 const fs = require('fs');
 const path = require('path');
 
-// 1. Read data.json
-const dataPath = path.resolve(__dirname, 'data.json');
+// 1. Read data/db.json (fallback to legacy data.json)
+const dataPath = fs.existsSync(path.resolve(__dirname, 'data/db.json'))
+  ? path.resolve(__dirname, 'data/db.json')
+  : path.resolve(__dirname, 'data.json');
 if (!fs.existsSync(dataPath)) {
-  console.error("data.json not found!");
+  console.error("data/db.json not found!");
   process.exit(1);
 }
 

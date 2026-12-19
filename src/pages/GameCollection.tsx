@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from 'react';
-import { useBoardGameStore, type Game } from '../store/useBoardGameStore';
+import { useBoardGameStore, getGamePlayCounts, type Game } from '../store/useBoardGameStore';
 import GameModal from '../components/GameModal';
 import GameHistoryModal from '../components/GameHistoryModal';
 import { Plus, Users, Clock, BrainCircuit, Trash2, Edit2, Gamepad2, Filter, ArrowUpDown, ExternalLink } from 'lucide-react';
@@ -9,6 +9,7 @@ export type SortOption = 'most_played' | 'least_played' | 'recently_played' | 'm
 
 export default function GameCollection() {
   const { games, logs, deleteGame } = useBoardGameStore();
+  const playCounts = useMemo(() => getGamePlayCounts(logs), [logs]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingGame, setEditingGame] = useState<Game | null>(null);
   const [gameToDelete, setGameToDelete] = useState<{id: string, title: string} | null>(null);
@@ -101,9 +102,9 @@ export default function GameCollection() {
     result = [...result].sort((a, b) => {
       switch (sortOption) {
         case 'most_played':
-          return b.totalPlays - a.totalPlays;
+          return (playCounts[b.id] || 0) - (playCounts[a.id] || 0);
         case 'least_played':
-          return a.totalPlays - b.totalPlays;
+          return (playCounts[a.id] || 0) - (playCounts[b.id] || 0);
         case 'recently_played': {
           const logsA = logs.filter(l => l.gameId === a.id);
           const logsB = logs.filter(l => l.gameId === b.id);
@@ -128,7 +129,7 @@ export default function GameCollection() {
     });
 
     return result;
-  }, [games, playerFilter, weightFilter, statusFilter, searchQuery, sortOption, logs, getGameImages]);
+  }, [games, playerFilter, weightFilter, statusFilter, searchQuery, sortOption, logs, playCounts, getGameImages]);
 
   return (
     <div className="space-y-6">
@@ -305,7 +306,7 @@ export default function GameCollection() {
                 }}
                 className="absolute top-3 right-3 bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-lg transition-colors z-20"
               >
-                 Play Count: {game.totalPlays}
+                 Play Count: {playCounts[game.id] || 0}
               </button>
             </div>
             
@@ -356,7 +357,7 @@ export default function GameCollection() {
                 </div>
                 <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-50 dark:bg-surface-800/50">
                   <Clock size={16} className="text-surface-500 mb-1" />
-                  <span className="text-xs font-medium">{game.duration ?? game.playTime}m</span>
+                  <span className="text-xs font-medium">{game.duration}m</span>
                 </div>
                 <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-50 dark:bg-surface-800/50">
                   <BrainCircuit size={16} className="text-surface-500 mb-1" />

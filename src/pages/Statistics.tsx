@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useBoardGameStore } from '../store/useBoardGameStore';
+import { useBoardGameStore, getGamePlayCounts } from '../store/useBoardGameStore';
 import { BarChart3, Medal, Gamepad2, Calendar, Award, ChevronRight, Trophy, History } from 'lucide-react';
 import { calculatePlayerPerformance, calculateEloScores } from '../lib/statsUtils';
 import { PlayerDetailsModal } from '../components/PlayerDetailsModal';
@@ -23,13 +23,13 @@ export default function Statistics() {
         return player?.group === groupFilter;
       }));
 
-  // Filter games based on those played in the filtered logs
+  // Compute play counts for filtered logs (always derived from logs)
+  const filteredPlayCounts = getGamePlayCounts(filteredLogs);
   const filteredGames = groupFilter === 'All'
-    ? games
-    : games.map(g => {
-        const playCount = filteredLogs.filter(l => l.gameId === g.id).length;
-        return { ...g, totalPlays: playCount };
-      }).filter(g => g.totalPlays > 0);
+    ? games.map(g => ({ ...g, totalPlays: filteredPlayCounts[g.id] || 0 }))
+    : games
+        .map(g => ({ ...g, totalPlays: filteredPlayCounts[g.id] || 0 }))
+        .filter(g => g.totalPlays > 0);
 
   // Calculate ELO scores for all players based on all logs
   const eloScores = calculateEloScores(players, logs, games);
