@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "revision": 1,
-  "updatedAt": "2026-12-19T04:19:43.229Z",
+  "revision": 6,
+  "updatedAt": "2026-12-19T05:03:03.675Z",
   "state": {
     "games": [
       {
@@ -115,8 +115,9 @@
         "weight": 3.8,
         "imageUrl": "https://accidentallycoolgames.com/cdn/shop/products/91E7bCmI2HL._AC_SL1500_800x.png?v=1678807108",
         "publishedYear": 2018,
-        "status": "Wishlist",
-        "bggUrl": "https://boardgamegeek.com/boardgame/237182"
+        "status": "Owned",
+        "bggUrl": "https://boardgamegeek.com/boardgame/237182",
+        "expansions": []
       },
       {
         "id": "193738",
@@ -187,8 +188,9 @@
         "weight": 2.7,
         "imageUrl": "https://cannibalhalflinggaming.com/wp-content/uploads/2019/04/acqinc-e1554665305382.jpg?w=672&h=372&crop=1",
         "publishedYear": 2019,
-        "status": "Wishlist",
-        "bggUrl": "https://boardgamegeek.com/boardgame/266507"
+        "status": "Owned",
+        "bggUrl": "https://boardgamegeek.com/boardgame/266507",
+        "expansions": []
       },
       {
         "id": "230802",
@@ -403,8 +405,9 @@
         "weight": 2.3,
         "imageUrl": "https://cf.geekdo-images.com/k7lG683LBZdvFyS-FH-MpA__opengraph/img/UrxC7YZkJ2pyWgBfLIIGp8DWj-I=/0x49:1423x796/fit-in/1200x630/filters:strip_icc()/pic6746812.png",
         "publishedYear": 1999,
-        "status": "Preorder",
-        "bggUrl": "https://boardgamegeek.com/boardgame/12"
+        "status": "Owned",
+        "bggUrl": "https://boardgamegeek.com/boardgame/12",
+        "expansions": []
       },
       {
         "id": "128882",
@@ -1919,8 +1922,9 @@
         "weight": 3.9,
         "imageUrl": "https://cf.geekdo-images.com/XE4S_nXyHVvld2BOrDmA7Q__itemrep@2x/img/GWwU_mVJ3UnT4P2sr1C9L1zJc2Y=/fit-in/492x600/filters:strip_icc()/pic7897060.jpg",
         "publishedYear": 2024,
-        "status": "Preorder",
-        "bggUrl": "https://boardgamegeek.com/boardgame/408180"
+        "status": "Owned",
+        "bggUrl": "https://boardgamegeek.com/boardgame/408180",
+        "expansions": []
       },
       {
         "id": "326054",
@@ -1955,8 +1959,9 @@
         "weight": 3.5,
         "imageUrl": "https://cf.geekdo-images.com/SPuwc6RJ6y4PnTH36Pegsg__imagepage@2x/img/r5wyWByPawrxbmHvQKRjGYs76Xw=/fit-in/1800x1200/filters:strip_icc()/pic3511783.png",
         "publishedYear": 2017,
-        "status": "Preorder",
-        "bggUrl": "https://boardgamegeek.com/boardgame/216132"
+        "status": "Owned",
+        "bggUrl": "https://boardgamegeek.com/boardgame/216132",
+        "expansions": []
       },
       {
         "id": "70149",
@@ -2432,10 +2437,6 @@
             "score": 24
           }
         ],
-        "winnerIds": [
-          "08add8ea-3158-4a27-ac53-a17353dc20b0",
-          "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
         "reviewMemo": "토요 케레 하우스 패밀리 보드게임",
         "imageUrls": [
           "/uploads/log-908d2f81-65ce-477f-9bc6-cc8983c4ed33-0-1773146566158.jpg",
@@ -2443,6 +2444,10 @@
           "/uploads/log-908d2f81-65ce-477f-9bc6-cc8983c4ed33-2-1773146566159.jpg",
           "/uploads/log-908d2f81-65ce-477f-9bc6-cc8983c4ed33-3-1773146566159.jpg",
           "/uploads/log-908d2f81-65ce-477f-9bc6-cc8983c4ed33-4-1773146566159.jpg"
+        ],
+        "winnerIds": [
+          "08add8ea-3158-4a27-ac53-a17353dc20b0",
+          "6436820c-af37-4b2d-89e0-1644503329d2"
         ]
       },
       {
@@ -2471,12 +2476,12 @@
             "score": 1
           }
         ],
-        "winnerIds": [
-          "f03f59af-84be-49b4-bf1c-882fd0344d4b"
-        ],
         "reviewMemo": "서아의 최애 게임!",
         "imageUrls": [
           "/uploads/1773493014997-screenshot_from_20260314_190607.jpg"
+        ],
+        "winnerIds": [
+          "f03f59af-84be-49b4-bf1c-882fd0344d4b"
         ]
       },
       {
@@ -2505,12 +2510,12 @@
             "score": 102
           }
         ],
-        "winnerIds": [
-          "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
         "reviewMemo": "아빠 딱 2번빼고 다 터져버림. ㅠ_ㅠ\n",
         "imageUrls": [
           "/uploads/1773493291528-screenshot_from_20260314_191719.mp4.jpg"
+        ],
+        "winnerIds": [
+          "6436820c-af37-4b2d-89e0-1644503329d2"
         ]
       },
       {
@@ -2539,12 +2544,12 @@
             "score": 69
           }
         ],
-        "winnerIds": [
-          "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b"
-        ],
         "reviewMemo": "설 연휴에 달렸다아~!",
         "imageUrls": [
           "/uploads/1773501347838-screenshot_from_el_rande_n.mp4.png"
+        ],
+        "winnerIds": [
+          "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b"
         ]
       },
       {
@@ -2569,13 +2574,13 @@
             "score": 13
           }
         ],
-        "winnerIds": [
-          "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
         "reviewMemo": "서왕건 초플!",
         "imageUrls": [
           "/uploads/1773566063641-kakaotalk_20260315_180940889.jpg",
           "/uploads/1773566068208-kakaotalk_20260315_181001704.jpg"
+        ],
+        "winnerIds": [
+          "6436820c-af37-4b2d-89e0-1644503329d2"
         ]
       },
       {
@@ -2600,12 +2605,12 @@
             "score": 69
           }
         ],
-        "winnerIds": [
-          "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
-        ],
         "reviewMemo": "레드버튼에서 지도제작자들 초플!",
         "imageUrls": [
           "/uploads/1773566319879-kakaotalk_20260315_181633903.jpg"
+        ],
+        "winnerIds": [
+          "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
         ]
       },
       {
@@ -2634,9 +2639,6 @@
             "score": 63
           }
         ],
-        "winnerIds": [
-          "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
         "reviewMemo": "구매 후 개봉 플!",
         "imageUrls": [
           "/uploads/1773566688275-kakaotalk_20260315_182029174.jpg",
@@ -2644,6 +2646,9 @@
           "/uploads/1773566688509-kakaotalk_20260315_182047591.jpg",
           "/uploads/1773566688609-kakaotalk_20260315_182104417.jpg",
           "/uploads/1773566688710-kakaotalk_20260315_182114789.jpg"
+        ],
+        "winnerIds": [
+          "6436820c-af37-4b2d-89e0-1644503329d2"
         ]
       },
       {
@@ -2664,12 +2669,12 @@
             "score": 78
           }
         ],
-        "winnerIds": [
-          "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
         "reviewMemo": "카네기 개시!",
         "imageUrls": [
           "/uploads/1773567670323-screenshot_from____.mp4.png"
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
         ]
       },
       {
@@ -2690,12 +2695,12 @@
             "score": 132
           }
         ],
-        "winnerIds": [
-          "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
         "reviewMemo": "세티 첫 플레이!",
         "imageUrls": [
           "/uploads/1773567882461-screenshot_from___.mp4.png"
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
         ]
       },
       {
@@ -2712,14 +2717,14 @@
             "score": 70
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "마르코폴로2 테스트 플레이",
         "imageUrls": [
           "/uploads/1774016776034-kakaotalk_20260320_230519491.jpg",
           "/uploads/1774016799426-kakaotalk_20260320_230519491_01.jpg",
           "/uploads/1774016814501-kakaotalk_20260320_230519491_04.jpg"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -2736,13 +2741,13 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "08add8ea-3158-4a27-ac53-a17353dc20b0"
-        ],
         "reviewMemo": "서아의 자신감 뿌시기",
         "imageUrls": [
           "/uploads/1774060889120-1000005246.jpg",
           "/uploads/1774060889298-1000005245.jpg"
+        ],
+        "winnerIds": [
+          "08add8ea-3158-4a27-ac53-a17353dc20b0"
         ]
       },
       {
@@ -2759,10 +2764,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "순식간에 져버렸다.",
         "winnerIds": [
           "87253b71-031f-4e92-bed9-3de068e52d21"
-        ],
-        "reviewMemo": "순식간에 져버렸다."
+        ]
       },
       {
         "id": "id-1774062989567-n8adm4p",
@@ -2778,10 +2783,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "엄청난 명승부였다!!!",
         "winnerIds": [
           "87253b71-031f-4e92-bed9-3de068e52d21"
-        ],
-        "reviewMemo": "엄청난 명승부였다!!!"
+        ]
       },
       {
         "id": "id-1774097458811-u9g9cua",
@@ -2809,12 +2814,12 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "f03f59af-84be-49b4-bf1c-882fd0344d4b"
-        ],
         "reviewMemo": "테스트 플레이. 외계인 승리",
         "imageUrls": [
           "/uploads/1774097806796-kakaotalk_20260321_215424495_02.jpg"
+        ],
+        "winnerIds": [
+          "f03f59af-84be-49b4-bf1c-882fd0344d4b"
         ]
       },
       {
@@ -2843,12 +2848,12 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "08add8ea-3158-4a27-ac53-a17353dc20b0"
-        ],
         "reviewMemo": "선도부원 승리~!",
         "imageUrls": [
           "/uploads/1774097821456-kakaotalk_20260321_215424495_08.jpg"
+        ],
+        "winnerIds": [
+          "08add8ea-3158-4a27-ac53-a17353dc20b0"
         ]
       },
       {
@@ -2873,13 +2878,13 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "6436820c-af37-4b2d-89e0-1644503329d2",
-          "87253b71-031f-4e92-bed9-3de068e52d21"
-        ],
         "reviewMemo": "학생 승리!",
         "imageUrls": [
           "/uploads/1774097849382-kakaotalk_20260321_215424495_03.jpg"
+        ],
+        "winnerIds": [
+          "6436820c-af37-4b2d-89e0-1644503329d2",
+          "87253b71-031f-4e92-bed9-3de068e52d21"
         ]
       },
       {
@@ -2904,15 +2909,15 @@
             "score": 69
           }
         ],
-        "winnerIds": [
-          "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
-        ],
         "reviewMemo": "아슬아슬한 꼴지 면하기",
         "imageUrls": [
           "/uploads/1774688782555-1000005711.jpg",
           "/uploads/1774688782885-1000005712.jpg",
           "/uploads/1774688783241-1000005714.jpg",
           "/uploads/1774688783591-1000005715.jpg"
+        ],
+        "winnerIds": [
+          "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
         ]
       },
       {
@@ -2937,13 +2942,13 @@
             "score": 32
           }
         ],
-        "winnerIds": [
-          "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
-        ],
         "reviewMemo": "4시간... 이걸 4시간...",
         "imageUrls": [
           "/uploads/1774715330469-kakaotalk_20260329_012640381.jpg",
           "/uploads/1774715342956-kakaotalk_20260329_012640381_11.jpg"
+        ],
+        "winnerIds": [
+          "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
         ]
       },
       {
@@ -2968,13 +2973,13 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "2e967014-673f-4d51-93f2-74fadd6979cd",
-          "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
         "reviewMemo": "범인, 공범 승리!",
         "imageUrls": [
           "/uploads/1774715365734-kakaotalk_20260329_012746260.jpg"
+        ],
+        "winnerIds": [
+          "2e967014-673f-4d51-93f2-74fadd6979cd",
+          "31cc758a-0d5a-4725-9482-c581f1074170"
         ]
       },
       {
@@ -2995,10 +3000,10 @@
             "score": 98
           }
         ],
+        "reviewMemo": "초 박빙 승부!!! 습격자는 봄/여름/가을 숨죽여있다가 겨울에 우루루 나타남!!!",
         "winnerIds": [
           "08add8ea-3158-4a27-ac53-a17353dc20b0"
-        ],
-        "reviewMemo": "초 박빙 승부!!! 습격자는 봄/여름/가을 숨죽여있다가 겨울에 우루루 나타남!!!"
+        ]
       },
       {
         "id": "id-1774773786874-tx9j7gv",
@@ -3014,10 +3019,10 @@
             "score": 5
           }
         ],
+        "reviewMemo": "아슬아슬한 승부였어.",
         "winnerIds": [
           "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
-        ],
-        "reviewMemo": "아슬아슬한 승부였어."
+        ]
       },
       {
         "id": "id-1774774634130-7f6a6w3",
@@ -3033,10 +3038,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "다신 안할거야 ㅠ_ㅠ 못이겨 ",
         "winnerIds": [
           "87253b71-031f-4e92-bed9-3de068e52d21"
-        ],
-        "reviewMemo": "다신 안할거야 ㅠ_ㅠ 못이겨 "
+        ]
       },
       {
         "id": "id-1775484913641-ndb95bt",
@@ -3052,12 +3057,12 @@
             "score": 90
           }
         ],
-        "winnerIds": [
-          "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
         "reviewMemo": "아... 초반엔 압살이었는데... ㅠ_ㅠ",
         "imageUrls": [
           "/uploads/1775484909145-screenshot_from_2026_04_06_23_12_33.png"
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
         ]
       },
       {
@@ -3074,12 +3079,12 @@
             "score": 71
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "실력을 보여주었다.",
         "imageUrls": [
           "/uploads/1775485039240-screenshot_from_2026_04_06_23_16_41.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -3096,12 +3101,12 @@
             "score": 68
           }
         ],
-        "winnerIds": [
-          "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
         "reviewMemo": "BGA 첫게임 에러플 두개 잡음.\n계약서 도시 도착하면 하나 받고, 다음 라운드 서책은 열어서 보여준다.",
         "imageUrls": [
           "/uploads/1775485123142-screenshot_from_2026_04_06_23_17_57.png"
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
         ]
       },
       {
@@ -3118,13 +3123,13 @@
             "score": 93
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf",
-          "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
         "reviewMemo": "동점!!!?!?!?!?!?",
         "imageUrls": [
           "/uploads/1775923833039-screenshot_from_2026_04_12_01_09_34.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf",
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
         ]
       },
       {
@@ -3153,10 +3158,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "머핀타임~~~!",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": "머핀타임~~~!"
+        ]
       },
       {
         "id": "id-1775968794692-k8dch3w",
@@ -3184,10 +3189,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "머머핀타임임",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": "머머핀타임임"
+        ]
       },
       {
         "id": "id-1775968818786-pvef89m",
@@ -3215,10 +3220,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "서준타임~!",
         "winnerIds": [
           "f03f59af-84be-49b4-bf1c-882fd0344d4b"
-        ],
-        "reviewMemo": "서준타임~!"
+        ]
       },
       {
         "id": "id-1775968842530-icl2eva",
@@ -3246,10 +3251,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "아빠타임~!",
         "winnerIds": [
           "08add8ea-3158-4a27-ac53-a17353dc20b0"
-        ],
-        "reviewMemo": "아빠타임~!"
+        ]
       },
       {
         "id": "id-1775968863337-v9pfnti",
@@ -3265,10 +3270,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "머핀타임 2인플~!",
         "winnerIds": [
           "87253b71-031f-4e92-bed9-3de068e52d21"
-        ],
-        "reviewMemo": "머핀타임 2인플~!"
+        ]
       },
       {
         "id": "id-1775999524596-t4lj8y7",
@@ -3292,11 +3297,11 @@
             "score": 0
           }
         ],
+        "reviewMemo": "첫게임은 아빠+서아 승리~!",
         "winnerIds": [
           "08add8ea-3158-4a27-ac53-a17353dc20b0",
           "87253b71-031f-4e92-bed9-3de068e52d21"
-        ],
-        "reviewMemo": "첫게임은 아빠+서아 승리~!"
+        ]
       },
       {
         "id": "id-1775999554715-bqzl97b",
@@ -3320,11 +3325,11 @@
             "score": 0
           }
         ],
+        "reviewMemo": "아빠+서연 승리~!",
         "winnerIds": [
           "08add8ea-3158-4a27-ac53-a17353dc20b0",
           "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
-        ],
-        "reviewMemo": "아빠+서연 승리~!"
+        ]
       },
       {
         "id": "id-1776484386610-z91ymz1",
@@ -3340,10 +3345,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1776582266841-qtavvi8",
@@ -3367,13 +3372,13 @@
             "score": -5
           }
         ],
-        "winnerIds": [
-          "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
         "reviewMemo": "타이니타운! 초보 모드",
         "imageUrls": [
           "/uploads/1776582241135-dji_20260419142131_0034_d.jpg",
           "/uploads/1776582265254-dji_20260419142217_0039_d.jpg"
+        ],
+        "winnerIds": [
+          "6436820c-af37-4b2d-89e0-1644503329d2"
         ]
       },
       {
@@ -3394,13 +3399,13 @@
             "score": 18
           }
         ],
-        "winnerIds": [
-          "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
         "reviewMemo": "엄마는 타이니타운의 시장이다!!!!",
         "imageUrls": [
           "/uploads/1776582304624-dji_20260419145445_0043_d.jpg",
           "/uploads/1776582311053-dji_20260419145423_0042_d.jpg"
+        ],
+        "winnerIds": [
+          "6436820c-af37-4b2d-89e0-1644503329d2"
         ]
       },
       {
@@ -3417,13 +3422,13 @@
             "score": 134
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "좋은 승부였다. 후후",
         "imageUrls": [
           "/uploads/1776609512003-screenshot_from_2026_04_19_23_37_36.png",
           "/uploads/1776609557571-screenshot_from_2026_04_19_23_39_11.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -3440,10 +3445,10 @@
             "score": 102
           }
         ],
+        "reviewMemo": "버그다 버그. 핵이네.",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": "버그다 버그. 핵이네."
+        ]
       },
       {
         "id": "id-1776925764134-z2i5npg",
@@ -3459,12 +3464,12 @@
             "score": 127
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "새로운 맵",
         "imageUrls": [
           "/uploads/1776925759791-screenshot_from_2026_04_23_15_28_22.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -3481,12 +3486,12 @@
             "score": 118
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "이 것 이 실 력",
         "imageUrls": [
           "/uploads/1776930766604-screenshot_from_2026_04_23_16_52_01.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -3503,12 +3508,12 @@
             "score": 132
           }
         ],
-        "winnerIds": [
-          "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
         "reviewMemo": "아... 이건 좀 아까비",
         "imageUrls": [
           "/uploads/1776935883848-screenshot_from_2026_04_23_17_57_58.png"
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
         ]
       },
       {
@@ -3525,12 +3530,12 @@
             "score": 32
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "기억을 더듬으며...",
         "imageUrls": [
           "/uploads/1777112015546-screenshot_from_2026_04_25_19_12_58.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -3555,10 +3560,10 @@
             "score": 80
           }
         ],
+        "reviewMemo": "서아의 첫번째 캐슬콤보",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": "서아의 첫번째 캐슬콤보"
+        ]
       },
       {
         "id": "id-1777807339453-luwxn4i",
@@ -3574,12 +3579,12 @@
             "score": 118
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "휴우~",
         "imageUrls": [
           "/uploads/1777807326389-screenshot_from_2026_05_03_20_21_32.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -3596,12 +3601,12 @@
             "score": 128
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "아이참. 이기면 안됐는데.... 아이참.",
         "imageUrls": [
           "/uploads/1777811697070-screenshot_from_2026_05_03_21_34_26.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -3618,12 +3623,12 @@
             "score": 71
           }
         ],
-        "winnerIds": [
-          "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
         "reviewMemo": "버근듯.",
         "imageUrls": [
           "/uploads/1777815205374-screenshot_from_2026_05_03_22_32_52.png"
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
         ]
       },
       {
@@ -3648,14 +3653,14 @@
             "score": 73
           }
         ],
-        "winnerIds": [
-          "08add8ea-3158-4a27-ac53-a17353dc20b0"
-        ],
         "reviewMemo": "구텐베르크 개봉 첫플",
         "imageUrls": [
           "/uploads/1777969457014-1000005694.jpg",
           "/uploads/1777969457211-1000005695.jpg",
           "/uploads/1777969457432-1000005698.jpg"
+        ],
+        "winnerIds": [
+          "08add8ea-3158-4a27-ac53-a17353dc20b0"
         ]
       },
       {
@@ -3672,12 +3677,12 @@
             "score": 131
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "이것이 바로 완승!",
         "imageUrls": [
           "/uploads/1777984834908-screenshot_from_2026_05_05_21_39_53.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -3694,12 +3699,12 @@
             "score": 95
           }
         ],
-        "winnerIds": [
-          "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
         "reviewMemo": "망겜이네 망겜.",
         "imageUrls": [
           "/uploads/1778256179282-screenshot_from_2026_05_09_01_02_26.png"
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
         ]
       },
       {
@@ -3716,12 +3721,12 @@
             "score": 120
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "회복하였다.",
         "imageUrls": [
           "/uploads/1778317820973-screenshot_from_2026_05_09_18_09_52.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -3738,12 +3743,12 @@
             "score": 113
           }
         ],
-        "winnerIds": [
-          "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
         "reviewMemo": "1보호 차이 -_-;",
         "imageUrls": [
           "/uploads/1778321089743-screenshot_from_2026_05_09_19_04_26.png"
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
         ]
       },
       {
@@ -3764,10 +3769,10 @@
             "score": 26
           }
         ],
+        "reviewMemo": "원더풀 월드 첫 플레이!\n서연이 멋진 승리~~~!",
         "winnerIds": [
           "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
-        ],
-        "reviewMemo": "원더풀 월드 첫 플레이!\n서연이 멋진 승리~~~!"
+        ]
       },
       {
         "id": "id-1778335313838-7v0eyqf",
@@ -3783,12 +3788,12 @@
             "score": 75
           }
         ],
-        "winnerIds": [
-          "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
         "reviewMemo": "BGA 룰체크\n- 건물 버릴때는 무조건 제국으로",
         "imageUrls": [
           "/uploads/1778335310996-screenshot_from_2026_05_09_23_01_07.png"
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
         ]
       },
       {
@@ -3805,12 +3810,12 @@
             "score": 138
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "승리!",
         "imageUrls": [
           "/uploads/1778424194261-screenshot_from_2026_05_10_23_42_33.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -3827,9 +3832,6 @@
             "score": 180
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "오를로이 테스트 플레이\n\n직관적이고 적응하기 쉬운!",
         "imageUrls": [
           "/uploads/1779547686569-1000005831.jpg",
@@ -3840,6 +3842,9 @@
           "/uploads/1779547687667-1000005810.jpg",
           "/uploads/1779547687939-1000005791.jpg",
           "/uploads/1779547688187-1000005797.jpg"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -3856,12 +3861,12 @@
             "score": 145
           }
         ],
-        "winnerIds": [
-          "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
         "reviewMemo": "에러플 다잡고 드디어 완플!",
         "imageUrls": [
           "/uploads/1779720463226-1000005841.jpg"
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
         ]
       },
       {
@@ -3878,13 +3883,13 @@
             "score": 116
           }
         ],
-        "winnerIds": [
-          "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
-        ],
         "reviewMemo": "서연이의 첫번째 중급 전략 도전기!! 승리~~~!",
         "imageUrls": [
           "/uploads/1780064791328-1000005867.jpg",
           "/uploads/1780064800510-1000005866.jpg"
+        ],
+        "winnerIds": [
+          "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
         ]
       },
       {
@@ -3909,13 +3914,13 @@
             "score": 56
           }
         ],
-        "winnerIds": [
-          "08add8ea-3158-4a27-ac53-a17353dc20b0"
-        ],
         "reviewMemo": "선물받은 냠냠냠!! 너무 재밌어요!",
         "imageUrls": [
           "/uploads/1781959805461-kakaotalk_20260620_214812449_01.jpg",
           "/uploads/1781959819161-kakaotalk_20260620_214812449.jpg"
+        ],
+        "winnerIds": [
+          "08add8ea-3158-4a27-ac53-a17353dc20b0"
         ]
       },
       {
@@ -3932,10 +3937,10 @@
             "score": 65
           }
         ],
+        "reviewMemo": "둘이서 롤롤!",
         "winnerIds": [
           "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
-        ],
-        "reviewMemo": "둘이서 롤롤!"
+        ]
       },
       {
         "id": "id-1782562937978-aebm43n",
@@ -3951,10 +3956,10 @@
             "score": 114
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1782563135550-yookgno",
@@ -3978,15 +3983,15 @@
             "score": 176
           }
         ],
-        "winnerIds": [
-          "08add8ea-3158-4a27-ac53-a17353dc20b0"
-        ],
         "reviewMemo": "버건디의 성 4인플~!",
         "imageUrls": [
           "/uploads/1782563126114-kakaotalk_20260627_212251709_02.jpg",
           "/uploads/1782563126240-kakaotalk_20260627_212251709_01.jpg",
           "/uploads/1782563126341-kakaotalk_20260627_212251709.jpg",
           "/uploads/1782563126426-kakaotalk_20260627_212251709_09.jpg"
+        ],
+        "winnerIds": [
+          "08add8ea-3158-4a27-ac53-a17353dc20b0"
         ]
       },
       {
@@ -4003,10 +4008,10 @@
             "score": 90
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1782569625622-qs5nbdf",
@@ -4022,10 +4027,10 @@
             "score": 117
           }
         ],
+        "reviewMemo": "이래야지",
         "winnerIds": [
           "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
-        "reviewMemo": "이래야지"
+        ]
       },
       {
         "id": "id-1783090573753-5w2ynpd",
@@ -4041,10 +4046,10 @@
             "score": 83
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1783090590568-kkz4xoi",
@@ -4060,10 +4065,10 @@
             "score": 98
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1783090605536-bp14nwc",
@@ -4079,10 +4084,10 @@
             "score": 101
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1783090618088-5ueyi0r",
@@ -4098,10 +4103,10 @@
             "score": 116
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1783220925985-gczp5kw",
@@ -4133,12 +4138,12 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
         "reviewMemo": "레티 범인으로 승리",
         "imageUrls": [
           "/uploads/1783220923585-kakaotalk_20260704_134139667.jpg"
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
         ]
       },
       {
@@ -4171,14 +4176,14 @@
             "score": 26
           }
         ],
-        "winnerIds": [
-          "d8f90837-2493-415b-8c92-811dadd61b7e"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1783221417047-kakaotalk_20260704_142743744_03.jpg",
           "/uploads/1783221417175-kakaotalk_20260704_142743744_02.jpg",
           "/uploads/1783221417321-kakaotalk_20260704_142743744_01.jpg"
+        ],
+        "winnerIds": [
+          "d8f90837-2493-415b-8c92-811dadd61b7e"
         ]
       },
       {
@@ -4211,13 +4216,13 @@
             "score": 36
           }
         ],
-        "winnerIds": [
-          "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1783221899805-kakaotalk_20260704_150502597_01.jpg",
           "/uploads/1783221899948-kakaotalk_20260704_150502597.jpg"
+        ],
+        "winnerIds": [
+          "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
         ]
       },
       {
@@ -4250,15 +4255,15 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "50f25ae7-14f2-4b65-a0a5-b291d88af0e5"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1783222106038-kakaotalk_20260704_160029754_05.jpg",
           "/uploads/1783222106122-kakaotalk_20260704_160029754_04.jpg",
           "/uploads/1783222106619-kakaotalk_20260704_160029754_01.jpg",
           "/uploads/1783222106737-kakaotalk_20260704_160029754.jpg"
+        ],
+        "winnerIds": [
+          "50f25ae7-14f2-4b65-a0a5-b291d88af0e5"
         ]
       },
       {
@@ -4291,13 +4296,13 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "d8f90837-2493-415b-8c92-811dadd61b7e"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1783222358512-kakaotalk_20260704_163802489_01.jpg",
           "/uploads/1783222358657-kakaotalk_20260704_163802489.jpg"
+        ],
+        "winnerIds": [
+          "d8f90837-2493-415b-8c92-811dadd61b7e"
         ]
       },
       {
@@ -4330,15 +4335,15 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
-          "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1783222510177-kakaotalk_20260704_175408108_02.jpg",
           "/uploads/1783222510363-kakaotalk_20260704_175408108_01.jpg",
           "/uploads/1783222510507-kakaotalk_20260704_175408108.jpg"
+        ],
+        "winnerIds": [
+          "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+          "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b"
         ]
       },
       {
@@ -4371,14 +4376,14 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "2e967014-673f-4d51-93f2-74fadd6979cd"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1783222650450-kakaotalk_20260704_190308560_03.jpg",
           "/uploads/1783222650595-kakaotalk_20260704_190308560_02.jpg",
           "/uploads/1783222650899-kakaotalk_20260704_190308560.jpg"
+        ],
+        "winnerIds": [
+          "2e967014-673f-4d51-93f2-74fadd6979cd"
         ]
       },
       {
@@ -4411,14 +4416,14 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1783222785275-kakaotalk_20260704_212713552_02.jpg",
           "/uploads/1783222785425-kakaotalk_20260704_212713552_01.jpg",
           "/uploads/1783222785568-kakaotalk_20260704_212713552.jpg"
+        ],
+        "winnerIds": [
+          "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b"
         ]
       },
       {
@@ -4451,13 +4456,13 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1783222969277-kakaotalk_20260704_212723092_01.jpg",
           "/uploads/1783222969438-kakaotalk_20260704_212723092.jpg"
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
         ]
       },
       {
@@ -4482,13 +4487,13 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1783223120710-kakaotalk_20260704_214918458_01.jpg",
           "/uploads/1783223120853-kakaotalk_20260704_214918458.jpg"
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
         ]
       },
       {
@@ -4521,15 +4526,15 @@
             "score": 10
           }
         ],
-        "winnerIds": [
-          "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
-          "d8f90837-2493-415b-8c92-811dadd61b7e",
-          "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1783223195284-kakaotalk_20260704_231016525.jpg",
           "/uploads/1783223195381-kakaotalk_20260704_230419884.jpg"
+        ],
+        "winnerIds": [
+          "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
+          "d8f90837-2493-415b-8c92-811dadd61b7e",
+          "31cc758a-0d5a-4725-9482-c581f1074170"
         ]
       },
       {
@@ -4546,15 +4551,15 @@
             "score": 96
           }
         ],
-        "winnerIds": [
-          "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
         "reviewMemo": "오를레앙 빅박스 테스트 플레이~!\n",
         "imageUrls": [
           "/uploads/1783257853323-kakaotalk_20260705_222217639_03.jpg",
           "/uploads/1783257874687-kakaotalk_20260705_222217639_06.jpg",
           "/uploads/1783257885421-kakaotalk_20260705_222217639_07.jpg",
           "/uploads/1783257924856-kakaotalk_20260705_222217639_10.jpg"
+        ],
+        "winnerIds": [
+          "4e541792-81fe-4ade-89e1-0415bced06b1"
         ]
       },
       {
@@ -4571,10 +4576,10 @@
             "score": 118
           }
         ],
+        "reviewMemo": "저항으로 붙은 점수를 몰랐다. -_-",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": "저항으로 붙은 점수를 몰랐다. -_-"
+        ]
       },
       {
         "id": "id-1783521524007-btzvnkd",
@@ -4590,12 +4595,12 @@
             "score": 118
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "BGA에서는 승리~!",
         "imageUrls": [
           "/uploads/1783521512703-screenshot_from_2026_07_08_23_37_52.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -4612,10 +4617,10 @@
             "score": 120
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1784036476584-szgm9np",
@@ -4631,10 +4636,10 @@
             "score": 119
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1784294440518-nt0ytdc",
@@ -4650,10 +4655,10 @@
             "score": 142
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1785075532970-sfxpug4",
@@ -4673,15 +4678,15 @@
             "score": 40
           }
         ],
-        "winnerIds": [
-          "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
         "reviewMemo": "꼴지 했당. ㅠ_ㅠ\n서쪽왕국의 건축가들 + 장인의 시대 확장",
         "imageUrls": [
           "/uploads/1785075526590-kakaotalk_20260726_231803284_03.jpg",
           "/uploads/1785075526718-kakaotalk_20260726_231803284_02.jpg",
           "/uploads/1785075526818-kakaotalk_20260726_231803284_01.jpg",
           "/uploads/1785075526910-kakaotalk_20260726_231803284.jpg"
+        ],
+        "winnerIds": [
+          "6436820c-af37-4b2d-89e0-1644503329d2"
         ]
       },
       {
@@ -4698,12 +4703,12 @@
             "score": 94
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "플레티넘한테 이기니까 각별하구만 휘유휘유휘유휘유",
         "imageUrls": [
           "/uploads/1786114185329-screenshot_from_2026_08_07_23_49_23.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -4724,13 +4729,13 @@
             "score": 50
           }
         ],
-        "winnerIds": [
-          "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1786329651056-1000006551.jpg",
           "/uploads/1786329651325-1000006541.jpg"
+        ],
+        "winnerIds": [
+          "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
         ]
       },
       {
@@ -4755,10 +4760,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "범인 승리",
         "winnerIds": [
           "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
-        ],
-        "reviewMemo": "범인 승리"
+        ]
       },
       {
         "id": "id-1786329749218-suvon0u",
@@ -4782,10 +4787,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "외계인 승리",
         "winnerIds": [
           "87253b71-031f-4e92-bed9-3de068e52d21"
-        ],
-        "reviewMemo": "외계인 승리"
+        ]
       },
       {
         "id": "id-1786347798669-o6ma1t8",
@@ -4801,12 +4806,12 @@
             "score": 129
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "플레티넘에게 1승 후후",
         "imageUrls": [
           "/uploads/1786347796208-screenshot_from_2026_08_10_16_42_30.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -4835,15 +4840,15 @@
             "score": 93
           }
         ],
-        "winnerIds": [
-          "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
         "reviewMemo": "혁신의 시대 개봉플!!! 역사적인 4점대 진입 +_+",
         "imageUrls": [
           "/uploads/1786348088471-kakaotalk_20260810_164638090_01.jpg",
           "/uploads/1786348100608-kakaotalk_20260810_164638090_03.jpg",
           "/uploads/1786348110870-kakaotalk_20260810_164638090_05.jpg",
           "/uploads/1786348122706-kakaotalk_20260810_164638090_08.jpg"
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
         ]
       },
       {
@@ -4860,10 +4865,10 @@
             "score": 105
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1786891039701-uyffeq8",
@@ -4879,10 +4884,10 @@
             "score": 117
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1786891089068-u6osm8p",
@@ -4898,10 +4903,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "엄마가 안되겠다고 기권함. 아빠 예상점수는 170점 대.",
         "winnerIds": [
           "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
-        "reviewMemo": "엄마가 안되겠다고 기권함. 아빠 예상점수는 170점 대."
+        ]
       },
       {
         "id": "id-1787063408324-q333bqe",
@@ -4921,10 +4926,10 @@
             "score": 15
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1787063630339-y2ks3py",
@@ -4948,10 +4953,10 @@
             "score": 8
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1787063674585-210xc1g",
@@ -4975,10 +4980,10 @@
             "score": 4
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1787063727872-06g67jr",
@@ -5002,10 +5007,10 @@
             "score": 3
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1787414665771-akwlfxs",
@@ -5021,10 +5026,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "팩맨을 이길수가 없다.",
         "winnerIds": [
           "50f25ae7-14f2-4b65-a0a5-b291d88af0e5"
-        ],
-        "reviewMemo": "팩맨을 이길수가 없다."
+        ]
       },
       {
         "id": "id-1787414751154-vuwibmq",
@@ -5044,12 +5049,12 @@
             "score": 0
           }
         ],
-        "winnerIds": [
-          "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1787414747433-kakaotalk_20260823_010021228_24.jpg"
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
         ]
       },
       {
@@ -5070,13 +5075,13 @@
             "score": 83
           }
         ],
-        "winnerIds": [
-          "2e967014-673f-4d51-93f2-74fadd6979cd"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1787414896164-kakaotalk_20260823_010021228.jpg",
           "/uploads/1787414910953-kakaotalk_20260823_010021228_02.jpg"
+        ],
+        "winnerIds": [
+          "2e967014-673f-4d51-93f2-74fadd6979cd"
         ]
       },
       {
@@ -5097,10 +5102,10 @@
             "score": 15
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1787415018727-jy1s6qy",
@@ -5120,12 +5125,12 @@
             "score": 47
           }
         ],
-        "winnerIds": [
-          "2e967014-673f-4d51-93f2-74fadd6979cd"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1787415015657-kakaotalk_20260823_005925161_07.jpg"
+        ],
+        "winnerIds": [
+          "2e967014-673f-4d51-93f2-74fadd6979cd"
         ]
       },
       {
@@ -5146,12 +5151,12 @@
             "score": 183
           }
         ],
-        "winnerIds": [
-          "50f25ae7-14f2-4b65-a0a5-b291d88af0e5"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1787415100309-kakaotalk_20260823_005902902_03.jpg"
+        ],
+        "winnerIds": [
+          "50f25ae7-14f2-4b65-a0a5-b291d88af0e5"
         ]
       },
       {
@@ -5168,12 +5173,12 @@
             "score": 130
           }
         ],
-        "winnerIds": [
-          "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
         "reviewMemo": "",
         "imageUrls": [
           "/uploads/1787665450321-screenshot_from_2026_08_25_22_43_36.png"
+        ],
+        "winnerIds": [
+          "4e9e985e-6141-47b6-88ae-89afc5889baf"
         ]
       },
       {
@@ -5198,10 +5203,10 @@
             "score": 7
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1787981064916-vgf2o3d",
@@ -5225,11 +5230,11 @@
             "score": 15
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2",
           "87253b71-031f-4e92-bed9-3de068e52d21"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1787981127372-1nlqoka",
@@ -5245,10 +5250,10 @@
             "score": 129
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1788004456345-f2gld04",
@@ -5264,10 +5269,10 @@
             "score": 103
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1788007272317-hr9v2ur",
@@ -5283,10 +5288,10 @@
             "score": 85
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1788068767601-od3a2to",
@@ -5302,10 +5307,10 @@
             "score": 127
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1788091157733-aq7xc9e",
@@ -5321,10 +5326,10 @@
             "score": 116
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1788091172205-r5f2pl8",
@@ -5340,10 +5345,10 @@
             "score": 114
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1788091231772-i7oomj8",
@@ -5371,10 +5376,10 @@
             "score": 24
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1788091269131-tfctfm3",
@@ -5398,10 +5403,10 @@
             "score": 45
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1788186878597-fc9pxpw",
@@ -5417,10 +5422,10 @@
             "score": 119
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1788675750001-sep5-crew",
@@ -5448,14 +5453,14 @@
             "score": 0
           }
         ],
+        "reviewMemo": "3,6,9 미션까지 진행.",
         "winnerIds": [
           "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
           "50f25ae7-14f2-4b65-a0a5-b291d88af0e5",
           "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
           "2e967014-673f-4d51-93f2-74fadd6979cd",
           "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
-        "reviewMemo": "3,6,9 미션까지 진행."
+        ]
       },
       {
         "id": "id-1788675750002-sep5-mighty",
@@ -5487,10 +5492,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "마이티는 늘 해도 늘 어렵당 ㅎㅎ.",
         "winnerIds": [
           "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
-        "reviewMemo": "마이티는 늘 해도 늘 어렵당 ㅎㅎ."
+        ]
       },
       {
         "id": "id-1788675750003-sep5-doodle",
@@ -5522,10 +5527,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "샌드위치는 의외로 그리려면 어렵다.",
         "winnerIds": [
           "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
-        "reviewMemo": "샌드위치는 의외로 그리려면 어렵다."
+        ]
       },
       {
         "id": "id-1788675750004-sep5-bohnanza",
@@ -5561,10 +5566,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "7명 보난자. 자랄 콩이 없다.",
         "winnerIds": [
           "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b"
-        ],
-        "reviewMemo": "7명 보난자. 자랄 콩이 없다."
+        ]
       },
       {
         "id": "id-1788675750005-sep5-skullking",
@@ -5600,11 +5605,11 @@
             "score": 0
           }
         ],
+        "reviewMemo": "불러서 이기는 것보다 제로비딩이 낫다.",
         "winnerIds": [
           "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
           "8043ccf2-5c22-41d2-8e28-80285f75f8ba"
-        ],
-        "reviewMemo": "불러서 이기는 것보다 제로비딩이 낫다."
+        ]
       },
       {
         "id": "id-1788675750006-sep5-jalapeno",
@@ -5640,10 +5645,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "어떻게해야 잘 하는지 모르겠는 할라피-노",
         "winnerIds": [
           "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
-        ],
-        "reviewMemo": "어떻게해야 잘 하는지 모르겠는 할라피-노"
+        ]
       },
       {
         "id": "id-1788675750007-sep5-flip7",
@@ -5679,10 +5684,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "플립세븐이 그냥 되는 지니!",
         "winnerIds": [
           "d8f90837-2493-415b-8c92-811dadd61b7e"
-        ],
-        "reviewMemo": "플립세븐이 그냥 되는 지니!"
+        ]
       },
       {
         "id": "id-1788675750008-sep5-carto",
@@ -5718,9 +5723,6 @@
             "score": 68
           }
         ],
-        "winnerIds": [
-          "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
         "reviewMemo": "7명도 꿀잼 지도제작자들~!",
         "imageUrls": [
           "/uploads/1788675747628-kakaotalk_20260906_151846023_03.jpg",
@@ -5730,6 +5732,9 @@
           "/uploads/1788675747523-kakaotalk_20260906_151846023_04.jpg",
           "/uploads/1788675747412-kakaotalk_20260906_151846023_05.jpg",
           "/uploads/1788675747925-kakaotalk_20260906_151846023.jpg"
+        ],
+        "winnerIds": [
+          "31cc758a-0d5a-4725-9482-c581f1074170"
         ]
       },
       {
@@ -5758,10 +5763,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "만두게임즈신작! 라잇나우!",
         "winnerIds": [
           "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
-        "reviewMemo": "만두게임즈신작! 라잇나우!"
+        ]
       },
       {
         "id": "id-1788675750010-sep5-avalon1",
@@ -5797,12 +5802,12 @@
             "score": 0
           }
         ],
+        "reviewMemo": "악측 승리!",
         "winnerIds": [
           "d8f90837-2493-415b-8c92-811dadd61b7e",
           "1abd1f87-19b0-4c6c-83ef-61a75ec5a01b",
           "2e967014-673f-4d51-93f2-74fadd6979cd"
-        ],
-        "reviewMemo": "악측 승리!"
+        ]
       },
       {
         "id": "id-1788675750011-sep5-avalon2",
@@ -5838,12 +5843,12 @@
             "score": 0
           }
         ],
+        "reviewMemo": "악측 승리!",
         "winnerIds": [
           "84b003e1-7415-4a5b-ae65-2b52ffee0b31",
           "d8f90837-2493-415b-8c92-811dadd61b7e",
           "2e967014-673f-4d51-93f2-74fadd6979cd"
-        ],
-        "reviewMemo": "악측 승리!"
+        ]
       },
       {
         "id": "id-1788668125325-8fziqjd",
@@ -5859,10 +5864,10 @@
             "score": 100
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1791813270204-k3rz0cc",
@@ -5886,10 +5891,10 @@
             "score": 89
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1791813400277-yefrknv",
@@ -5909,10 +5914,10 @@
             "score": 15
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1791813501197-txle4g1",
@@ -5932,10 +5937,10 @@
             "score": 146
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "31cc758a-0d5a-4725-9482-c581f1074170"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1791813737599-rwd3jze",
@@ -5963,10 +5968,10 @@
             "score": 70
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "84b003e1-7415-4a5b-ae65-2b52ffee0b31"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1791813853363-xo3rbft",
@@ -5994,10 +5999,10 @@
             "score": 10
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "d8f90837-2493-415b-8c92-811dadd61b7e"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1791813910689-wizbx60",
@@ -6025,10 +6030,10 @@
             "score": 28
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "2e967014-673f-4d51-93f2-74fadd6979cd"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1791987184843-unevhh2",
@@ -6044,10 +6049,10 @@
             "score": 121
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1792214822170-5vv3cx8",
@@ -6063,10 +6068,10 @@
             "score": 112
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1792225010775-5992hdi",
@@ -6082,10 +6087,10 @@
             "score": 124
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1793253696028-0dehno0",
@@ -6101,10 +6106,10 @@
             "score": 118
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1793256912815-4f65opm",
@@ -6120,10 +6125,10 @@
             "score": 98
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1793274555834-vdcohts",
@@ -6139,10 +6144,10 @@
             "score": 120
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1793277671128-48je7ag",
@@ -6158,10 +6163,10 @@
             "score": 123
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1793441513404-r1zon34",
@@ -6177,10 +6182,10 @@
             "score": 119
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1793534881594-jmrtff8",
@@ -6200,10 +6205,10 @@
             "score": 51
           }
         ],
+        "reviewMemo": "엄청났다. (보석1개의 힘)",
         "winnerIds": [
           "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
-        ],
-        "reviewMemo": "엄청났다. (보석1개의 힘)"
+        ]
       },
       {
         "id": "id-1793541214236-u3h7ubd",
@@ -6219,10 +6224,10 @@
             "score": 67
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1794054142050-al4sdyg",
@@ -6238,10 +6243,10 @@
             "score": 34
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1794054170434-n029shw",
@@ -6257,10 +6262,10 @@
             "score": 150
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1794054202803-h0fyt3l",
@@ -6280,10 +6285,10 @@
             "score": 61
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1794647130119-2wez4ra",
@@ -6299,10 +6304,10 @@
             "score": 182
           }
         ],
+        "reviewMemo": "동점, 빈칸 타이브레이크로 패배.",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": "동점, 빈칸 타이브레이크로 패배."
+        ]
       },
       {
         "id": "id-1794647276960-i1tqasq",
@@ -6318,10 +6323,10 @@
             "score": 60
           }
         ],
+        "reviewMemo": "레티의 적성 게임 ㅎㅎ",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": "레티의 적성 게임 ㅎㅎ"
+        ]
       },
       {
         "id": "id-1794659329592-n78d679",
@@ -6337,10 +6342,10 @@
             "score": 69
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e541792-81fe-4ade-89e1-0415bced06b1"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1795269342136-rx7lplf",
@@ -6364,10 +6369,10 @@
             "score": 21
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "a6ace485-ec6f-46ca-ba76-f832d18fa43b"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1795269365752-g9jxnvt",
@@ -6387,10 +6392,10 @@
             "score": 36
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "08add8ea-3158-4a27-ac53-a17353dc20b0"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1795331583683-a58lth3",
@@ -6410,10 +6415,10 @@
             "score": 0
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1797159959342-z5o55k3",
@@ -6433,10 +6438,10 @@
             "score": 57
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "6436820c-af37-4b2d-89e0-1644503329d2"
-        ],
-        "reviewMemo": ""
+        ]
       },
       {
         "id": "id-1797167202354-y49f812",
@@ -6452,10 +6457,10 @@
             "score": 127
           }
         ],
+        "reviewMemo": "",
         "winnerIds": [
           "4e9e985e-6141-47b6-88ae-89afc5889baf"
-        ],
-        "reviewMemo": ""
+        ]
       }
     ],
     "stories": [
