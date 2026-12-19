@@ -101,7 +101,7 @@ export default function GameModal({ isOpen, onClose, gameToEdit }: GameModalProp
     setBggStatusMsg(null);
 
     try {
-      const info = await lookupBggInfo(formData.bggUrl, games);
+      const info = await lookupBggInfo(formData.bggUrl, games, { liveOnly: Boolean(gameToEdit) });
       if (info) {
         setFormData(prev => ({
           ...prev,
@@ -178,10 +178,11 @@ export default function GameModal({ isOpen, onClose, gameToEdit }: GameModalProp
     setExpStatusMsg(null);
     setIsLookingUpExp(true);
     try {
-      const info = await lookupBggInfo(id, games);
+      const info = await lookupBggInfo(id, games, { liveOnly: true });
       if (info?.title) {
         setExpTitleInput(info.title);
-        setExpStatusMsg({ text: `✅ ${info.title} 정보를 찾았습니다.`, isError: false });
+        const koHint = info.subtitle ? ` (${info.subtitle})` : '';
+        setExpStatusMsg({ text: `✅ ${info.title}${koHint} 정보를 찾았습니다.`, isError: false });
       } else {
         setExpStatusMsg({ text: '⚠️ BGG 정보를 찾지 못했습니다. 제목을 직접 입력하세요.', isError: true });
       }
@@ -206,7 +207,7 @@ export default function GameModal({ isOpen, onClose, gameToEdit }: GameModalProp
     if (id) {
       setIsLookingUpExp(true);
       try {
-        const info = await lookupBggInfo(id, games);
+        const info = await lookupBggInfo(id, games, { liveOnly: true });
         if (!rawTitle && info?.title) title = info.title;
         if (info?.players) merged = mergePlayerRanges(formData.players, info.players);
         if (!info?.title && !rawTitle) {

@@ -491,9 +491,10 @@ app.get('/api/backups', (_req, res) => {
   }
 });
 
-// API: BGG Info Lookup (local data + extra info + BGG/Wayback + Wikidata fallback)
+// API: BGG Info Lookup (local data + extra info + api.geekdo.com + Wayback/Wikidata fallback)
 app.get('/api/bgg-info', async (req, res) => {
   const bggId = typeof req.query.id === 'string' ? req.query.id.trim() : '';
+  const liveOnly = req.query.live === '1' || req.query.live === 'true';
 
   if (!bggId || !/^\d+$/.test(bggId)) {
     return res.status(400).json({ error: 'Missing or invalid BGG ID' });
@@ -501,7 +502,7 @@ app.get('/api/bgg-info', async (req, res) => {
 
   let game = null;
   try {
-    game = await lookupBggServerInfo(bggId);
+    game = await lookupBggServerInfo(bggId, { liveOnly });
   } catch (error) {
     console.error('[API] Error in /api/bgg-info:', error);
     return res.status(500).json({ error: 'Failed to fetch BGG info' });
@@ -520,7 +521,8 @@ app.get('/api/bgg-info', async (req, res) => {
         playTime: duration,
         weight: game.weight || null,
         imageUrl: game.imageUrl || '',
-        bggUrl: game.bggUrl || `https://boardgamegeek.com/boardgame/${bggId}`
+        bggUrl: game.bggUrl || `https://boardgamegeek.com/boardgame/${bggId}`,
+        subtype: game.subtype || '',
       }
     });
   }
