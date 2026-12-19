@@ -1,8 +1,10 @@
-import { useBoardGameStore, type PlayLog } from '../store/useBoardGameStore';
-import { Sparkles, Trophy, Heart, Calendar, Download, Search, X, ChevronRight, Award, Plus, Trash2, ArrowLeft } from 'lucide-react';
+import { useBoardGameStore, type BoardGameStory, type PlayLog } from '../store/useBoardGameStore';
+import { Sparkles, Trophy, Heart, Calendar, Download, Search, X, ChevronRight, Award, Plus, Trash2, ArrowLeft, Pencil, Clock } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import { ko } from 'date-fns/locale';
 import { useState, useMemo, useEffect } from 'react';
+import { buildMonthlyTrend, parseDurationMinutes } from '../lib/statsUtils';
+import { MonthlyTrendChart } from '../components/stats/MonthlyTrendChart';
 
 const GRADIENTS = [
   { name: 'Deep Space', class: 'from-indigo-950 via-slate-900 to-blue-900' },
@@ -12,11 +14,12 @@ const GRADIENTS = [
 ];
 
 export default function Story() {
-  const { games, players, logs, stories, addStory, deleteStory } = useBoardGameStore();
+  const { games, players, logs, stories, addStory, updateStory, deleteStory } = useBoardGameStore();
   const [selectedStoryId, setSelectedStoryId] = useState<string | null>(null);
   
-  // Create New Story State
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  // Create / Edit Story Modal State
+  const [isStoryModalOpen, setIsStoryModalOpen] = useState(false);
+  const [editingStoryId, setEditingStoryId] = useState<string | null>(null);
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
   const [newStartDate, setNewStartDate] = useState('');
@@ -73,10 +76,12 @@ export default function Story() {
     });
 
     let maxScoreRecord = { score: 0, player: '없음', game: '없음', date: '없음' };
-    let totalPlays = storyLogs.length;
+    const totalPlays = storyLogs.length;
+    let totalMinutes = 0;
 
     storyLogs.forEach(log => {
       const g = gameMap.get(log.gameId);
+      totalMinutes += parseDurationMinutes(g?.duration);
       if (g) {
         gamePlays[g.id] = gamePlays[g.id] || { title: g.title, subtitle: g.subtitle, plays: 0, imageUrl: g.imageUrl };
         gamePlays[g.id].plays++;
@@ -111,7 +116,10 @@ export default function Story() {
     const sortedGames = Object.values(gamePlays).sort((a, b) => b.plays - a.plays);
     const sortedPlayers = Object.values(pStats).sort((a, b) => b.plays - a.plays);
 
-    // Direct Dad vs Mom 1v1 metrics
+    // Direct Couple / Dad vs Mom 1v1 metrics (supports both 남편/아내 Couple group and 아빠/엄마)
+    const isHusbandSide = (name?: string) => name === '남편' || name === '아빠';
+    const isWifeSide = (name?: string) => name === '아내' || name === '엄마';
+
     let dadWins1v1 = 0;
     let momWins1v1 = 0;
     let total1v1Plays = 0;
@@ -121,7 +129,12 @@ export default function Story() {
       if (log.players.length === 2) {
         const p1 = playerMap.get(log.players[0].playerId);
         const p2 = playerMap.get(log.players[1].playerId);
-        if (p1 && p2 && ((p1.name === '아빠' && p2.name === '엄마') || (p1.name === '엄마' && p2.name === '아빠'))) {
+        if (
+          p1 &&
+          p2 &&
+          ((isHusbandSide(p1.name) && isWifeSide(p2.name)) ||
+            (isWifeSide(p1.name) && isHusbandSide(p2.name)))
+        ) {
           total1v1Plays++;
           const g = gameMap.get(log.gameId);
           const gTitle = g ? g.title : 'Unknown';
@@ -130,11 +143,11 @@ export default function Story() {
 
           log.winnerIds.forEach(wId => {
             const wName = playerMap.get(wId)?.name;
-            if (wName === '아빠') {
+            if (isHusbandSide(wName)) {
               dadWins1v1++;
               vsGameBreakdown[gTitle].dadWins++;
             }
-            if (wName === '엄마') {
+            if (isWifeSide(wName)) {
               momWins1v1++;
               vsGameBreakdown[gTitle].momWins++;
             }
@@ -142,6 +155,22 @@ export default function Story() {
         }
       }
     });
+
+    const topVsGames = Object.entries(vsGameBreakdown)
+      .sort((a, b) => b[1].plays - a[1].plays)
+      .slice(0, 3);
+
+    const friendLogs = storyLogs.filter(l => l.players.some(lp => playerMap.get(lp.playerId)?.group === 'Friend'));
+    const friendTopGames = Object.entries(
+      friendLogs.reduce((acc, l) => {
+        const title = gameMap.get(l.gameId)?.title;
+        if (title) acc[title] = (acc[title] || 0) + 1;
+        return acc;
+      }, {} as Record<string, number>)
+    )
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([title]) => title);
 
     // Kids' accomplishments
     const getPlays = (name: string) => pStats[players.find(p => p.name === name)?.id || '']?.plays || 0;
@@ -153,8 +182,13 @@ export default function Story() {
       seojun: { plays: getPlays('서준'), wins: getWins('서준') },
     };
 
+    const totalHours = Math.round((totalMinutes / 60) * 10) / 10;
+    const monthlyTrend = buildMonthlyTrend(storyLogs, games, players);
+
     return {
       totalPlays,
+      totalHours,
+      uniqueGames: sortedGames.length,
       maxScoreRecord,
       topGames: sortedGames,
       players: sortedPlayers,
@@ -162,9 +196,13 @@ export default function Story() {
       momWins1v1,
       total1v1Plays,
       vsGameBreakdown,
+      topVsGames,
+      friendLogsCount: friendLogs.length,
+      friendTopGames,
       kidsHighlights,
+      monthlyTrend,
     };
-  }, [storyLogs, players, gameMap, playerMap]);
+  }, [storyLogs, players, games, gameMap, playerMap]);
 
   // Filter story logs for display timeline
   const filteredLogs = useMemo(() => {
@@ -173,14 +211,10 @@ export default function Story() {
     // Filter by type
     if (selectedFilter === 'rivalry') {
       result = result.filter(log => {
-        const game = gameMap.get(log.gameId);
         const playNames = log.players.map(lp => playerMap.get(lp.playerId)?.name);
-        const hasDad = playNames.includes('아빠');
-        const hasMom = playNames.includes('엄마');
-        const isArkNova = game?.title.includes('Ark Nova') || game?.subtitle?.includes('아크 노바');
-        if (log.players.length === 2 && hasDad && hasMom) return true;
-        if (isArkNova && hasDad && hasMom) return true;
-        return false;
+        const hasHusband = playNames.includes('남편') || playNames.includes('아빠');
+        const hasWife = playNames.includes('아내') || playNames.includes('엄마');
+        return log.players.length === 2 && hasHusband && hasWife;
       });
     } else if (selectedFilter === 'kids') {
       result = result.filter(log => {
@@ -208,29 +242,60 @@ export default function Story() {
     return result;
   }, [storyLogs, selectedFilter, searchTerm, gameMap, playerMap]);
 
-  // Handler to Create a new Commemorative Story
-  const handleCreateStory = (e: React.FormEvent) => {
+  const openCreateModal = () => {
+    setEditingStoryId(null);
+    setNewTitle('');
+    setNewDescription('');
+    setNewStartDate('');
+    setNewEndDate('');
+    setSelectedGradient(GRADIENTS[0].class);
+    setIsStoryModalOpen(true);
+  };
+
+  const openEditModal = (story: BoardGameStory, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setEditingStoryId(story.id);
+    setNewTitle(story.title);
+    setNewDescription(story.description);
+    setNewStartDate(story.startDate);
+    setNewEndDate(story.endDate);
+    setSelectedGradient(story.coverGradient || GRADIENTS[0].class);
+    setIsStoryModalOpen(true);
+  };
+
+  // Handler to Create or Edit a Commemorative Story
+  const handleSaveStory = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle || !newStartDate || !newEndDate) {
       alert('기념관 제목, 시작일, 종료일을 모두 입력해주세요.');
       return;
     }
 
-    addStory({
-      title: newTitle,
-      description: newDescription,
-      startDate: newStartDate,
-      endDate: newEndDate,
-      coverGradient: selectedGradient
-    });
+    if (editingStoryId) {
+      updateStory(editingStoryId, {
+        title: newTitle,
+        description: newDescription,
+        startDate: newStartDate,
+        endDate: newEndDate,
+        coverGradient: selectedGradient,
+      });
+    } else {
+      addStory({
+        title: newTitle,
+        description: newDescription,
+        startDate: newStartDate,
+        endDate: newEndDate,
+        coverGradient: selectedGradient,
+      });
+    }
 
-    // Reset fields
+    setEditingStoryId(null);
     setNewTitle('');
     setNewDescription('');
     setNewStartDate('');
     setNewEndDate('');
     setSelectedGradient(GRADIENTS[0].class);
-    setIsCreateModalOpen(false);
+    setIsStoryModalOpen(false);
   };
 
   // Handler to delete a story
@@ -655,6 +720,105 @@ export default function Story() {
     URL.revokeObjectURL(url);
   };
 
+  const storyModal = isStoryModalOpen ? (
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white dark:bg-surface-800 max-w-md w-full rounded-2xl overflow-hidden shadow-2xl p-6 space-y-4">
+        <div className="flex justify-between items-center border-b border-surface-200 dark:border-surface-700 pb-3">
+          <h3 className="text-lg font-bold flex items-center gap-2">
+            <Sparkles size={18} className="text-primary-500" />
+            {editingStoryId ? '보드게임 기념관 수정' : '새로운 보드게임 기념관 만들기'}
+          </h3>
+          <button
+            onClick={() => setIsStoryModalOpen(false)}
+            className="p-1 hover:bg-surface-100 dark:hover:bg-surface-700 rounded-lg text-surface-400"
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        <form onSubmit={handleSaveStory} className="space-y-4">
+          <div>
+            <label className="label">기념관 제목</label>
+            <input
+              type="text"
+              placeholder="예: 2026 여름휴가 패밀리 보드게임 결산"
+              value={newTitle}
+              onChange={(e) => setNewTitle(e.target.value)}
+              className="input"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="label">설명 및 코멘트</label>
+            <textarea
+              placeholder="예: 2026년 휴가철 동안 가족들이 함께한 기록과 세부 스토리를 담았습니다."
+              value={newDescription}
+              onChange={(e) => setNewDescription(e.target.value)}
+              className="input h-20 resize-none text-sm"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="label">시작일</label>
+              <input
+                type="date"
+                value={newStartDate}
+                onChange={(e) => setNewStartDate(e.target.value)}
+                className="input text-sm"
+                required
+              />
+            </div>
+            <div>
+              <label className="label">종료일</label>
+              <input
+                type="date"
+                value={newEndDate}
+                onChange={(e) => setNewEndDate(e.target.value)}
+                className="input text-sm"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="label">커버 테마 그라데이션</label>
+            <div className="grid grid-cols-2 gap-2">
+              {GRADIENTS.map((gradient) => (
+                <button
+                  type="button"
+                  key={gradient.name}
+                  onClick={() => setSelectedGradient(gradient.class)}
+                  className={`p-3.5 rounded-xl text-white text-[11px] font-bold text-center bg-gradient-to-r ${gradient.class} border-2 transition-all ${
+                    selectedGradient === gradient.class
+                      ? 'border-primary-500 scale-102 ring-2 ring-primary-500/20'
+                      : 'border-transparent opacity-85 hover:opacity-100'
+                  }`}
+                >
+                  {gradient.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-surface-200 dark:border-surface-700 flex justify-end gap-2 text-sm font-semibold">
+            <button
+              type="button"
+              onClick={() => setIsStoryModalOpen(false)}
+              className="btn btn-secondary py-2"
+            >
+              취소
+            </button>
+            <button type="submit" className="btn btn-primary py-2">
+              {editingStoryId ? '저장하기' : '생성하기'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  ) : null;
+
   // 1. Stories Grid List View
   if (selectedStoryId === null) {
     return (
@@ -668,7 +832,7 @@ export default function Story() {
             <p className="text-sm text-surface-500">지난 보드게임 플레이 기록들을 묶어 나만의 기념 연대기를 제작하고 다운로드하세요.</p>
           </div>
           <button 
-            onClick={() => setIsCreateModalOpen(true)}
+            onClick={openCreateModal}
             className="btn btn-primary flex items-center gap-2"
           >
             <Plus size={18} />
@@ -700,13 +864,22 @@ export default function Story() {
                     <span className="text-[10px] font-bold bg-white/20 backdrop-blur-md px-2 py-0.5 rounded-full uppercase">
                       🎲 {logCount}회 플레이
                     </span>
-                    <button 
-                      onClick={(e) => handleDeleteStory(story.id, e)}
-                      className="p-1.5 bg-black/20 hover:bg-rose-600 rounded-lg text-white/80 hover:text-white transition-colors"
-                      title="기념관 삭제"
-                    >
-                      <Trash2 size={14} />
-                    </button>
+                    <div className="flex items-center gap-1">
+                      <button
+                        onClick={(e) => openEditModal(story, e)}
+                        className="p-1.5 bg-black/20 hover:bg-primary-600 rounded-lg text-white/80 hover:text-white transition-colors"
+                        title="기념관 수정"
+                      >
+                        <Pencil size={14} />
+                      </button>
+                      <button 
+                        onClick={(e) => handleDeleteStory(story.id, e)}
+                        className="p-1.5 bg-black/20 hover:bg-rose-600 rounded-lg text-white/80 hover:text-white transition-colors"
+                        title="기념관 삭제"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -734,108 +907,7 @@ export default function Story() {
           })}
         </div>
 
-        {/* Modal: Create Story Form */}
-        {isCreateModalOpen && (
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-            <div className="bg-white dark:bg-surface-800 max-w-md w-full rounded-2xl overflow-hidden shadow-2xl p-6 space-y-4">
-              <div className="flex justify-between items-center border-b border-surface-200 dark:border-surface-700 pb-3">
-                <h3 className="text-lg font-bold flex items-center gap-2">
-                  <Sparkles size={18} className="text-primary-500" />
-                  새로운 보드게임 기념관 만들기
-                </h3>
-                <button 
-                  onClick={() => setIsCreateModalOpen(false)}
-                  className="p-1 hover:bg-surface-100 dark:hover:bg-surface-700 rounded-lg text-surface-400"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <form onSubmit={handleCreateStory} className="space-y-4">
-                <div>
-                  <label className="label">기념관 제목</label>
-                  <input 
-                    type="text" 
-                    placeholder="예: 2026 여름휴가 패밀리 보드게임 결산" 
-                    value={newTitle} 
-                    onChange={e => setNewTitle(e.target.value)} 
-                    className="input"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="label">설명 및 코멘트</label>
-                  <textarea 
-                    placeholder="예: 2026년 휴가철 동안 가족들이 함께한 기록과 세부 스토리를 담았습니다." 
-                    value={newDescription} 
-                    onChange={e => setNewDescription(e.target.value)} 
-                    className="input h-20 resize-none text-sm"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="label">시작일</label>
-                    <input 
-                      type="date" 
-                      value={newStartDate} 
-                      onChange={e => setNewStartDate(e.target.value)} 
-                      className="input text-sm"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="label">종료일</label>
-                    <input 
-                      type="date" 
-                      value={newEndDate} 
-                      onChange={e => setNewEndDate(e.target.value)} 
-                      className="input text-sm"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="label">커버 테마 그라데이션</label>
-                  <div className="grid grid-cols-2 gap-2">
-                    {GRADIENTS.map(gradient => (
-                      <button
-                        type="button"
-                        key={gradient.name}
-                        onClick={() => setSelectedGradient(gradient.class)}
-                        className={`p-3.5 rounded-xl text-white text-[11px] font-bold text-center bg-gradient-to-r ${gradient.class} border-2 transition-all ${
-                          selectedGradient === gradient.class 
-                            ? 'border-primary-500 scale-102 ring-2 ring-primary-500/20' 
-                            : 'border-transparent opacity-85 hover:opacity-100'
-                        }`}
-                      >
-                        {gradient.name}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-surface-200 dark:border-surface-700 flex justify-end gap-2 text-sm font-semibold">
-                  <button 
-                    type="button" 
-                    onClick={() => setIsCreateModalOpen(false)}
-                    className="btn btn-secondary py-2"
-                  >
-                    취소
-                  </button>
-                  <button 
-                    type="submit" 
-                    className="btn btn-primary py-2"
-                  >
-                    생성하기
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
+        {storyModal}
       </div>
     );
   }
@@ -900,62 +972,96 @@ export default function Story() {
               📅 기간: {currentStory?.startDate} ~ {currentStory?.endDate}
             </p>
           </div>
-          <button 
-            onClick={handleExportHTML}
-            className="btn btn-primary self-start md:self-auto flex items-center gap-2 px-5 py-3 rounded-2xl shadow-lg bg-primary-600 hover:bg-primary-700 text-sm font-bold text-white transition-all transform hover:scale-105 shrink-0"
-          >
-            <Download size={18} />
-            이 기간의 HTML 기념장 받기
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto shrink-0">
+            {currentStory && (
+              <button
+                type="button"
+                onClick={() => openEditModal(currentStory)}
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-sm font-bold text-white backdrop-blur transition-all"
+              >
+                <Pencil size={16} />
+                기간/정보 수정
+              </button>
+            )}
+            <button 
+              onClick={handleExportHTML}
+              className="btn btn-primary flex items-center gap-2 px-5 py-3 rounded-2xl shadow-lg bg-primary-600 hover:bg-primary-700 text-sm font-bold text-white transition-all transform hover:scale-105"
+            >
+              <Download size={18} />
+              이 기간의 HTML 기념장 받기
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Main summary row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="card p-6 flex items-center gap-4 bg-white dark:bg-surface-800">
-          <div className="p-3.5 bg-primary-50 dark:bg-primary-950/20 text-primary-600 dark:text-primary-400 rounded-2xl shrink-0">
-            <Calendar size={24} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="card p-5 flex items-center gap-4 bg-white dark:bg-surface-800">
+          <div className="p-3 bg-primary-50 dark:bg-primary-950/20 text-primary-600 dark:text-primary-400 rounded-2xl shrink-0">
+            <Calendar size={22} />
           </div>
           <div>
-            <p className="text-xs text-surface-500 font-semibold uppercase tracking-wider">이 기간 플레이 횟수</p>
+            <p className="text-[11px] text-surface-500 font-semibold uppercase tracking-wider">플레이 횟수</p>
             <h3 className="text-2xl font-display font-bold text-surface-900 dark:text-white mt-0.5">{stats.totalPlays}회</h3>
+            <p className="text-[11px] text-surface-400">{stats.uniqueGames}종 게임</p>
           </div>
         </div>
 
-        <div className="card p-6 flex items-center gap-4 bg-white dark:bg-surface-800">
-          <div className="p-3.5 bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 rounded-2xl shrink-0">
-            <Heart size={24} />
+        <div className="card p-5 flex items-center gap-4 bg-white dark:bg-surface-800">
+          <div className="p-3 bg-teal-50 dark:bg-teal-950/20 text-teal-600 dark:text-teal-400 rounded-2xl shrink-0">
+            <Clock size={22} />
           </div>
           <div>
-            <p className="text-xs text-surface-500 font-semibold uppercase tracking-wider">엄빠 라이벌전 (1v1)</p>
+            <p className="text-[11px] text-surface-500 font-semibold uppercase tracking-wider">추정 플레이 시간</p>
+            <h3 className="text-2xl font-display font-bold text-surface-900 dark:text-white mt-0.5">{stats.totalHours}h</h3>
+            <p className="text-[11px] text-surface-400">누적 테이블 타임</p>
+          </div>
+        </div>
+
+        <div className="card p-5 flex items-center gap-4 bg-white dark:bg-surface-800">
+          <div className="p-3 bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 rounded-2xl shrink-0">
+            <Heart size={22} />
+          </div>
+          <div>
+            <p className="text-[11px] text-surface-500 font-semibold uppercase tracking-wider">부부 1v1 대결</p>
             <h3 className="text-2xl font-display font-bold text-surface-900 dark:text-white mt-0.5">{stats.dadWins1v1} - {stats.momWins1v1}</h3>
+            <p className="text-[11px] text-surface-400">총 {stats.total1v1Plays}판</p>
           </div>
         </div>
 
-        <div className="card p-6 flex items-center gap-4 bg-white dark:bg-surface-800">
-          <div className="p-3.5 bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 rounded-2xl shrink-0">
-            <Trophy size={24} />
+        <div className="card p-5 flex items-center gap-4 bg-white dark:bg-surface-800">
+          <div className="p-3 bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 rounded-2xl shrink-0">
+            <Trophy size={22} />
           </div>
-          <div>
-            <p className="text-xs text-surface-500 font-semibold uppercase tracking-wider">이 기간 최다 플레이</p>
-            <h3 className="text-lg font-bold text-surface-900 dark:text-white mt-0.5 truncate max-w-[160px]" title={stats.topGames[0]?.title}>
+          <div className="min-w-0">
+            <p className="text-[11px] text-surface-500 font-semibold uppercase tracking-wider">최다 플레이</p>
+            <h3 className="text-base font-bold text-surface-900 dark:text-white mt-0.5 truncate" title={stats.topGames[0]?.title}>
               {stats.topGames[0]?.title || '없음'}
             </h3>
+            {stats.topGames[0] && (
+              <p className="text-[11px] text-surface-400">{stats.topGames[0].plays}회 플레이</p>
+            )}
           </div>
         </div>
 
-        <div className="card p-6 flex items-center gap-4 bg-white dark:bg-surface-800">
-          <div className="p-3.5 bg-indigo-50 dark:bg-indigo-950/20 text-indigo-600 dark:text-indigo-400 rounded-2xl shrink-0">
-            <Award size={24} />
+        <div className="card p-5 flex items-center gap-4 bg-white dark:bg-surface-800">
+          <div className="p-3 bg-indigo-50 dark:bg-indigo-950/20 text-indigo-600 dark:text-indigo-400 rounded-2xl shrink-0">
+            <Award size={22} />
           </div>
-          <div>
-            <p className="text-xs text-surface-500 font-semibold uppercase tracking-wider">이 기간 최고 득점</p>
-            <h3 className="text-lg font-bold text-surface-900 dark:text-white mt-0.5 truncate max-w-[160px]" title={`${stats.maxScoreRecord.player} (${stats.maxScoreRecord.score}점)`}>
+          <div className="min-w-0">
+            <p className="text-[11px] text-surface-500 font-semibold uppercase tracking-wider">최고 득점</p>
+            <h3 className="text-base font-bold text-surface-900 dark:text-white mt-0.5 truncate" title={`${stats.maxScoreRecord.player} (${stats.maxScoreRecord.score}점)`}>
               {stats.maxScoreRecord.player} ({stats.maxScoreRecord.score}점)
             </h3>
+            <p className="text-[11px] text-surface-400 truncate">{stats.maxScoreRecord.game}</p>
           </div>
         </div>
       </div>
+
+      {/* Period Monthly Activity Visualization */}
+      {stats.monthlyTrend.length > 0 && (
+        <MonthlyTrendChart data={stats.monthlyTrend} showGroupStack={true} />
+      )}
 
       {/* Narrative grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -964,17 +1070,41 @@ export default function Story() {
         <div className="card flex flex-col justify-between bg-white dark:bg-surface-800 p-6 space-y-4">
           <div className="space-y-2">
             <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-widest bg-rose-50 dark:bg-rose-950/40 px-2.5 py-0.5 rounded-full">Story #1</span>
-            <h3 className="text-lg font-bold text-surface-900 dark:text-white">세기의 라이벌: 아빠 vs 엄마</h3>
-            <p className="text-xs text-surface-500 dark:text-surface-400">팽팽한 균형, 소름 돋는 동점 행진</p>
+            <h3 className="text-lg font-bold text-surface-900 dark:text-white">세기의 라이벌: 부부 1v1 대결</h3>
+            <p className="text-xs text-surface-500 dark:text-surface-400">남편 vs 아내 직접 대결 기록</p>
           </div>
-          <div className="text-sm text-surface-600 dark:text-surface-300 space-y-3">
-            <p>
-              아빠와 엄마의 직접적인 2인 경기(1v1)는 보드게임 대결의 백미였습니다. 
-              올해 마르코폴로2(3승 3패 1무), 아크 노바(10승 10패) 등 총 {stats.total1v1Plays}번 마주쳐 {stats.dadWins1v1}대 {stats.momWins1v1}의 팽팽한 스코어를 남겼습니다.
-            </p>
+          <div className="text-sm text-surface-600 dark:text-surface-300 space-y-2">
+            {stats.total1v1Plays > 0 ? (
+              <>
+                <p>
+                  이 기간 동안 총 <strong>{stats.total1v1Plays}번</strong>의 1v1 맞대결을 펼쳐{' '}
+                  <strong>남편 {stats.dadWins1v1}승 vs 아내 {stats.momWins1v1}승</strong>의 치열한 승부를 기록했습니다.
+                </p>
+                {stats.topVsGames.length > 0 && (
+                  <div className="space-y-1 pt-1">
+                    {stats.topVsGames.map(([title, rec]) => (
+                      <div key={title} className="flex justify-between text-xs bg-surface-50 dark:bg-surface-900/40 px-2.5 py-1 rounded-lg">
+                        <span className="truncate font-medium pr-2">{title}</span>
+                        <span className="font-bold text-rose-600 dark:text-rose-400 shrink-0">
+                          {rec.dadWins} : {rec.momWins} ({rec.plays}판)
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <p>이 기간에는 1v1 부부 대결 기록이 없습니다.</p>
+            )}
           </div>
           <div className="pt-4 border-t border-surface-150 dark:border-surface-700 flex justify-between items-center text-xs font-semibold text-rose-600 dark:text-rose-400">
-            <span>직접 대결 승률 동점 행진 중!</span>
+            <span>
+              {stats.dadWins1v1 === stats.momWins1v1
+                ? '소름 돋는 동점 행진 중!'
+                : stats.dadWins1v1 > stats.momWins1v1
+                ? `남편 ${stats.dadWins1v1 - stats.momWins1v1}승 리드 중`
+                : `아내 ${stats.momWins1v1 - stats.dadWins1v1}승 리드 중`}
+            </span>
           </div>
         </div>
 
@@ -983,14 +1113,15 @@ export default function Story() {
           <div className="space-y-2">
             <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 rounded-full">Story #2</span>
             <h3 className="text-lg font-bold text-surface-900 dark:text-white">아이들의 무서운 성장</h3>
-            <p className="text-xs text-surface-500 dark:text-surface-400">서연, 서아, 서준의 반란</p>
+            <p className="text-xs text-surface-500 dark:text-surface-400">서연, 서아, 서준의 패밀리전 활약</p>
           </div>
           <div className="text-sm text-surface-600 dark:text-surface-300 space-y-3">
             <p>
-              아이들의 두뇌 성장이 매섭습니다! 
-              <strong>서연</strong>이는 첫 중급 전략 <em>르 아브르</em>에서 아빠를 2점 차(118-116)로 누르고 당당히 1등을 거머쥐었습니다. 
-              <strong>서아</strong>는 최애 게임 <em>타코 캣</em>에서 승리를 휩쓸고, 
-              <strong>서준</strong>이는 대환장 <em>머핀 타임</em>에서 승리를 가져가 "서준타임"을 외쳤습니다.
+              가족 테이블에서 아이들의 전략 감각이 빛났습니다! 이 기간 동안 서연 <strong>{stats.kidsHighlights.seoyeon.plays}판</strong>, 서아{' '}
+              <strong>{stats.kidsHighlights.seoa.plays}판</strong>, 서준 <strong>{stats.kidsHighlights.seojun.plays}판</strong>을 함께하며 총{' '}
+              <strong>
+                {stats.kidsHighlights.seoyeon.wins + stats.kidsHighlights.seoa.wins + stats.kidsHighlights.seojun.wins}회
+              </strong>의 승리를 거머쥐었습니다.
             </p>
           </div>
           <div className="pt-4 border-t border-surface-150 dark:border-surface-700 flex justify-between items-center text-xs font-semibold text-amber-600 dark:text-amber-400">
@@ -1005,16 +1136,26 @@ export default function Story() {
           <div className="space-y-2">
             <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest bg-indigo-50 dark:bg-indigo-950/40 px-2.5 py-0.5 rounded-full">Story #3</span>
             <h3 className="text-lg font-bold text-surface-900 dark:text-white">지성들의 대충돌</h3>
-            <p className="text-xs text-surface-500 dark:text-surface-400">친구 모임과 밤샘 헤비 전략</p>
+            <p className="text-xs text-surface-500 dark:text-surface-400">친구 모임과 전략 보드게임</p>
           </div>
           <div className="text-sm text-surface-600 dark:text-surface-300 space-y-3">
             <p>
-              주말이나 명절 연휴가 되면 <strong>친구들(알비, 시로, 지니, 심심이, 케이, 레티)</strong>이 모여 헤비 전략을 펼쳤습니다. 
-              설 연휴에 달린 <em>엘 그란데</em>, <em>카네기</em>, 신작 <em>SETI</em>에 더해, 무려 4시간 동안 혈투를 벌인 <em>그레이트 웨스턴 트레일</em>의 기억이 생생합니다.
+              {stats.friendLogsCount > 0 ? (
+                <>
+                  이 기간 동안 친구들과 총 <strong>{stats.friendLogsCount}번</strong>의 모임 세션을 즐겼습니다.
+                  {stats.friendTopGames.length > 0 && (
+                    <>
+                      {' '}주요 플레이 게임은 <em>{stats.friendTopGames.join(', ')}</em> 등이었습니다.
+                    </>
+                  )}
+                </>
+              ) : (
+                '이 기간에는 친구 모임 세션이 기록되지 않았습니다.'
+              )}
             </p>
           </div>
           <div className="pt-4 border-t border-surface-150 dark:border-surface-700 flex justify-between items-center text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-            <span>친구 그룹 플레이: {storyLogs.filter(l => l.players.some(lp => playerMap.get(lp.playerId)?.group === 'Friend')).length}회</span>
+            <span>친구 그룹 플레이: {stats.friendLogsCount}회</span>
           </div>
         </div>
 
@@ -1036,7 +1177,7 @@ export default function Story() {
             const avgScore = validScores.length > 0 ? (validScores.reduce((a, b) => a + b, 0) / validScores.length).toFixed(0) : '0';
 
             const defaultImg = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(p.name)}`;
-            const resolvedImg = p.imageUrl && p.imageUrl.startsWith('/') ? p.imageUrl.substring(1) : (p.imageUrl || defaultImg);
+            const resolvedImg = p.imageUrl || defaultImg;
 
             return (
               <div key={p.id} className="card p-4 flex flex-col items-center text-center space-y-3 bg-white dark:bg-surface-800 hover:shadow-md transition-shadow group">
@@ -1129,16 +1270,19 @@ export default function Story() {
               let formattedDate = '';
               try {
                 formattedDate = format(parseISO(log.date), 'yyyy년 MM월 dd일', { locale: ko });
-              } catch (e) {
+              } catch {
                 formattedDate = log.date.substring(0, 10);
               }
 
-              const isRivalry = log.players.length === 2 && playNames.includes('아빠') && playNames.includes('엄마');
+              const isRivalry =
+                log.players.length === 2 &&
+                (playNames.includes('남편') || playNames.includes('아빠')) &&
+                (playNames.includes('아내') || playNames.includes('엄마'));
               const isFriend = log.players.some(lp => playerMap.get(lp.playerId)?.group === 'Friend');
 
               let badgeHTML = null;
               if (isRivalry) {
-                badgeHTML = <span className="text-[10px] font-bold bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 px-2 py-0.5 rounded">엄빠 1v1 라이벌</span>;
+                badgeHTML = <span className="text-[10px] font-bold bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 px-2 py-0.5 rounded">부부 1v1 라이벌</span>;
               } else if (isFriend) {
                 badgeHTML = <span className="text-[10px] font-bold bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded">친구 모임</span>;
               } else {
@@ -1147,7 +1291,7 @@ export default function Story() {
 
               let imageSnippet = null;
               if (log.imageUrls && log.imageUrls.length > 0) {
-                const resolvedUrl = log.imageUrls[0].startsWith('/') ? log.imageUrls[0].substring(1) : log.imageUrls[0];
+                const resolvedUrl = log.imageUrls[0];
                 imageSnippet = (
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-surface-200 dark:border-surface-700 shadow-inner shrink-0 group-hover:scale-105 transition-transform duration-300">
                     <img src={resolvedUrl} alt={game?.title} className="w-full h-full object-cover" />
@@ -1207,7 +1351,7 @@ export default function Story() {
                   {(() => {
                     try {
                       return format(parseISO(selectedLog.date), 'yyyy년 MM월 dd일 플레이', { locale: ko });
-                    } catch (e) {
+                    } catch {
                       return selectedLog.date.substring(0, 10);
                     }
                   })()}
@@ -1234,11 +1378,10 @@ export default function Story() {
               {selectedLog.imageUrls && selectedLog.imageUrls.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {selectedLog.imageUrls.map((url, idx) => {
-                    const resolvedUrl = url.startsWith('/') ? url.substring(1) : url;
                     return (
                       <img 
                         key={idx} 
-                        src={resolvedUrl} 
+                        src={url} 
                         alt="Play photograph" 
                         className="w-full h-48 sm:h-64 object-cover rounded-xl border border-surface-200 dark:border-surface-700 shadow-sm"
                       />
@@ -1298,6 +1441,7 @@ export default function Story() {
           </div>
         </div>
       )}
+      {storyModal}
     </div>
   );
 }

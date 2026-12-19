@@ -123,7 +123,7 @@ export default function GameModal({ isOpen, onClose, gameToEdit }: GameModalProp
       } else {
         setBggStatusMsg({ text: '⚠️ 올바른 BGG ID 숫자(예: 342942) 또는 URL을 입력해 주세요.', isError: true });
       }
-    } catch (err) {
+    } catch {
       setBggStatusMsg({ text: '⚠️ BGG 정보를 불러오는 중 오류가 발생했습니다.', isError: true });
     } finally {
       setIsFetchingBgg(false);
