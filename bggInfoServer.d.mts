@@ -8,8 +8,12 @@ export interface BggServerInfo {
   weight?: number;
   imageUrl?: string;
   bggUrl?: string;
+  subtype?: string;
 }
 
 export function findGameInDataFile(bggId: string): BggServerInfo | null;
 export function findGameInExtraInfo(bggId: string): BggServerInfo | null;
-export function lookupBggServerInfo(bggId: string): Promise<BggServerInfo | null>;
+export function lookupBggServerInfo(
+  bggId: string,
+  options?: { liveOnly?: boolean }
+): Promise<BggServerInfo | null>;

@@ -1,9 +1,10 @@
 import type { Game } from '../store/useBoardGameStore';
 
 /**
- * Extracts a numeric BGG ID from a raw ID or URL string.
+ * Extracts a numeric BGG ID from a raw ID or BGG URL string (supports boardgame, boardgameexpansion, etc.).
  * e.g. "342942" -> "342942"
  * e.g. "https://boardgamegeek.com/boardgame/342942/ark-nova" -> "342942"
+ * e.g. "https://boardgamegeek.com/boardgameexpansion/368966/ark-nova-marine-worlds" -> "368966"
  */
 export function extractBggId(input?: string): string | null {
   if (!input) return null;
@@ -14,8 +15,11 @@ export function extractBggId(input?: string): string | null {
     return trimmed;
   }
 
-  const match = trimmed.match(/boardgame\/(\d+)/i);
-  return match && match[1] ? match[1] : null;
+  const match = trimmed.match(/boardgame(?:expansion|accessory|compilation|implementation)?\/(\d+)/i);
+  if (match && match[1]) return match[1];
+
+  const genericBgg = trimmed.match(/boardgamegeek\.com\/[^/]+\/(\d+)/i);
+  return genericBgg && genericBgg[1] ? genericBgg[1] : null;
 }
 
 /**
@@ -24,7 +28,9 @@ export function extractBggId(input?: string): string | null {
 export function formatBggUrl(input?: string): string | null {
   const bggId = extractBggId(input);
   if (bggId) {
-    return `https://boardgamegeek.com/boardgame/${bggId}`;
+    const isExpansion = Boolean(input && /boardgameexpansion\//i.test(input));
+    const pathType = isExpansion ? 'boardgameexpansion' : 'boardgame';
+    return `https://boardgamegeek.com/${pathType}/${bggId}`;
   }
 
   if (input && (input.trim().startsWith('http://') || input.trim().startsWith('https://'))) {
@@ -60,13 +66,19 @@ export interface BggFetchedInfo {
   weight?: number;
   imageUrl?: string;
   bggUrl: string;
+  subtype?: string;
 }
 
 /**
- * Looks up detailed game information using BGG ID or URL.
- * Checks local games list first, then the backend /api/bgg-info endpoint.
+ * Looks up detailed game or expansion information using BGG ID or URL.
+ * Always queries /api/bgg-info (backed by api.geekdo.com + fallbacks) when liveOnly is true,
+ * so refreshing an existing game fetches fresh BGG metadata & cover art.
  */
-export async function lookupBggInfo(input: string, gamesList: Game[] = []): Promise<BggFetchedInfo | null> {
+export async function lookupBggInfo(
+  input: string,
+  gamesList: Game[] = [],
+  options: { liveOnly?: boolean } = {}
+): Promise<BggFetchedInfo | null> {
   const bggId = extractBggId(input);
   if (!bggId) {
     const formatted = formatBggUrl(input);
@@ -74,26 +86,29 @@ export async function lookupBggInfo(input: string, gamesList: Game[] = []): Prom
     return null;
   }
 
-  const targetBggUrl = `https://boardgamegeek.com/boardgame/${bggId}`;
+  const targetBggUrl = formatBggUrl(input) || `https://boardgamegeek.com/boardgame/${bggId}`;
 
-  // 1. Search existing games in collection
-  const matchInList = gamesList.find(g => g.id === bggId || extractBggId(g.bggUrl) === bggId);
-  if (matchInList) {
-    return {
-      title: matchInList.title,
-      subtitle: matchInList.subtitle,
-      publishedYear: matchInList.publishedYear,
-      players: matchInList.players,
-      duration: matchInList.duration,
-      weight: matchInList.weight,
-      imageUrl: matchInList.imageUrl,
-      bggUrl: targetBggUrl
-    };
+  // 1. Check existing games in collection unless live refresh is requested
+  if (!options.liveOnly) {
+    const matchInList = gamesList.find((g) => g.id === bggId || extractBggId(g.bggUrl) === bggId);
+    if (matchInList && matchInList.title && matchInList.imageUrl) {
+      return {
+        title: matchInList.title,
+        subtitle: matchInList.subtitle,
+        publishedYear: matchInList.publishedYear,
+        players: matchInList.players,
+        duration: matchInList.duration,
+        weight: matchInList.weight,
+        imageUrl: matchInList.imageUrl,
+        bggUrl: targetBggUrl,
+      };
+    }
   }
 
-  // 2. Fetch full details from server (db.json + bggExtraInfo + BGG/Wayback + Wikidata fallback)
+  // 2. Fetch full details from server (api.geekdo.com + extra info + Wayback/Wikidata fallback)
   try {
-    const res = await fetch(`/api/bgg-info?id=${bggId}`);
+    const liveParam = options.liveOnly ? '&live=1' : '';
+    const res = await fetch(`/api/bgg-info?id=${bggId}${liveParam}`);
     if (res.ok) {
       const data = await res.json();
       if (data && data.success && data.game) {
@@ -106,7 +121,8 @@ export async function lookupBggInfo(input: string, gamesList: Game[] = []): Prom
           duration: dur || undefined,
           weight: data.game.weight || undefined,
           imageUrl: data.game.imageUrl || undefined,
-          bggUrl: targetBggUrl
+          bggUrl: data.game.bggUrl || targetBggUrl,
+          subtype: data.game.subtype || undefined,
         };
         if (serverInfo.title || serverInfo.players || serverInfo.duration || serverInfo.imageUrl) {
           return serverInfo;
@@ -119,6 +135,6 @@ export async function lookupBggInfo(input: string, gamesList: Game[] = []): Prom
 
   // 3. Return formatted direct URL fallback
   return {
-    bggUrl: targetBggUrl
+    bggUrl: targetBggUrl,
   };
 }

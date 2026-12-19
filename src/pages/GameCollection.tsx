@@ -59,6 +59,11 @@ export default function GameCollection() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortOption, setSortOption] = useState<SortOption>('most_played');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const markImageFailed = useCallback((url: string) => {
+    setFailedImages((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
+  }, []);
 
   const hasActiveFilters = Boolean(
     playerFilter || weightFilter || statusFilter || playStateFilter !== 'all' || searchQuery.trim()
@@ -503,10 +508,11 @@ export default function GameCollection() {
                     >
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          {game.imageUrl ? (
+                          {game.imageUrl && !failedImages[game.imageUrl] ? (
                             <img
                               src={game.imageUrl}
                               alt={game.title}
+                              onError={() => markImageFailed(game.imageUrl)}
                               className="w-10 h-10 rounded-lg object-cover shrink-0 border border-surface-200 dark:border-surface-700"
                             />
                           ) : (
@@ -597,7 +603,7 @@ export default function GameCollection() {
       {viewMode === 'grid' && (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {filteredGames.map((game) => {
-            const gameImages = getGameImages(game.id, game.imageUrl);
+            const gameImages = getGameImages(game.id, game.imageUrl).filter((u) => !failedImages[u]);
             const status = game.status || 'Owned';
 
             return (
@@ -614,9 +620,10 @@ export default function GameCollection() {
                     >
                       {gameImages.map((imgUrl, idx) => (
                         <img
-                          key={idx}
+                          key={imgUrl}
                           src={imgUrl}
                           alt={`${game.title} - Image ${idx + 1}`}
+                          onError={() => markImageFailed(imgUrl)}
                           className="w-full h-full flex-shrink-0 snap-center object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ))}
